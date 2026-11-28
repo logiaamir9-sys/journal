@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>متابعة الحياة الروحية</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2f9e7e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حياتي الروحية">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#e9faf3;--bgimg:linear-gradient(165deg,#c9f3e2 0%,#effcf7 38%,#ffe9bd 100%);--card:#ffffff;--text:#1f3027;--muted:#5b7468;--line:#bfe6d3;--accent:#00a37a;--soft:#cdf4e5;--danger:#e0393e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1d18;--bgimg:none;--card:#182a23;--text:#ecf7f2;--muted:#a3bcb0;--line:#2b4a3c;--accent:#2fe0aa;--soft:#1e3a2e;--danger:#ff7a72}}
+:root[data-theme="dark"]{--bg:#0f1d18;--bgimg:none;--card:#182a23;--text:#ecf7f2;--muted:#a3bcb0;--line:#2b4a3c;--accent:#2fe0aa;--soft:#1e3a2e;--danger:#ff7a72}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.5;background-image:var(--bgimg);background-attachment:fixed;background-size:cover;background-position:center}
+main{max-width:640px;margin:0 auto;padding:14px 14px 96px}
+button{font:inherit;cursor:pointer;color:inherit}
+*,*::before,*::after{box-sizing:border-box}
+.grid>*{min-width:0}
+.grid label{display:block;min-width:0}
+input[type=date],input[type=time],input[type=number],select{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;display:block;min-height:42px;text-align:right}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:right;min-width:0}
+input,textarea,select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+textarea{resize:vertical;min-height:70px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.tabs button{flex:1;border:0;background:none;padding:8px 1px;border-radius:10px;font-weight:600;color:var(--muted);font-size:.76rem}
+.tabs button.on{background:var(--soft);color:var(--accent)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.nav b{font-size:1.05rem;text-align:center;flex:1}
+.nav button{border:1px solid var(--line);background:var(--card);border-radius:10px;width:42px;height:38px;font-size:1.1rem}
+.bar{background:var(--line);border-radius:99px;height:10px;overflow:hidden;margin:0 0 14px}
+.bar>div{height:100%;background:var(--accent);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.top{display:flex;align-items:center;gap:12px}
+.chk{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:none;font-size:1.1rem;flex:none}
+.chk.on{background:var(--c,var(--accent));border-color:var(--c,var(--accent));color:#fff}
+.nm{flex:1;font-weight:600}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;color:var(--muted);font-size:.9rem}
+.row input{width:90px}
+.ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ph img{width:70px;height:70px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.addph{width:70px;height:70px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.75rem;color:var(--muted);cursor:pointer}
+.plan{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:.9rem}
+.plan input{width:20px;height:20px;flex:none;padding:0}
+.tag{font-size:.7rem;background:var(--accent);color:#fff;border-radius:6px;padding:1px 6px}
+.muted{color:var(--muted);font-size:.85rem}
+h2{font-size:1.1rem;margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pri{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:10px;font-weight:600;width:100%;margin-top:10px}
+.sm{border:1px solid var(--line);background:none;border-radius:8px;padding:4px 10px;font-size:.8rem}
+.sm.red{color:var(--danger)}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ch{width:100%;direction:ltr;height:auto}
+.stat{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)}
+.empty{text-align:center;color:var(--muted);padding:20px 0}
+.pb{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
+.pb>div{height:100%;background:var(--accent)}
+.ban{border:1.5px solid var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 14%,var(--card));border-radius:12px;padding:8px 12px;margin-bottom:8px;font-weight:600;display:flex;align-items:center;gap:8px}
+.ban span{flex:1}
+.ban.warn{--c:#d9822b}
+.ban button{border:1px solid var(--c);background:none;border-radius:8px;padding:3px 10px;font-size:.8rem;flex:none}
+.msg{margin:-6px 0 12px;font-size:.9rem;color:var(--muted)}
+.q{background:var(--soft)}.q div:nth-child(2){margin:4px 0;font-size:1.02rem}
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.tile{margin:0;border:2px solid color-mix(in srgb,var(--c) 75%,var(--card));background:color-mix(in srgb,var(--c) 26%,var(--card));box-shadow:0 3px 10px color-mix(in srgb,var(--c) 28%,transparent)}
+.tile.wide{grid-column:1/-1}
+.tile.sq{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:8px 2px;border-radius:12px}
+.tile.sq .em{font-size:1.3rem;line-height:1}
+.tile.sq .nm{flex:none;font-size:.7rem;line-height:1.25;min-height:1.75em;display:flex;align-items:center}
+.tile.sq .chk{width:30px;height:30px;font-size:.9rem;border-color:var(--c);background:var(--card)}
+.tile.wide .chk{border-color:var(--c)}
+.tile.wide .em{font-size:1.5rem}
+.done{text-align:center;border:2px solid var(--accent);background:var(--soft);line-height:1.8}
+.done .big{font-size:2.4rem}
+.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tile.sq{min-width:0;overflow:hidden}.tile.sq .nm{font-size:.66rem;line-height:1.2;min-height:2.4em;max-width:100%;overflow-wrap:anywhere;justify-content:center;text-align:center}.tiles.t3{grid-template-columns:repeat(3,1fr)}.tile.mini{padding:8px 4px;gap:4px}.tile.mini .em{font-size:1.3rem}.tile.mini .nm{font-size:.74rem}.tile.mini .chk{width:34px;height:34px}.tile.sq.xp{cursor:pointer}.tile.open{outline:none;box-shadow:inset 0 0 0 3px var(--c)}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px}
+.wd{text-align:center;font-size:.7rem;color:var(--muted);font-weight:700}
+.day{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--card);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;font-size:.9rem;font-weight:600;min-width:0}
+.day.ev{color:#fff;border-color:transparent;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.day.today{outline:2.5px solid var(--text);outline-offset:1px}
+.day.sel{box-shadow:0 0 0 3px var(--accent)}
+.day .em{font-size:.85rem;line-height:1}
+.cr{width:.7em;height:1em;vertical-align:-.08em;display:inline-block}.day .rdm{position:absolute;bottom:2px;left:3px;font-size:.55rem}.hy{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}.tap{cursor:pointer}.jgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.jd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:2px solid var(--line);background:var(--card);border-radius:12px;color:var(--text);font-family:inherit}.jd b{font-size:1.15rem}.jd span{font-size:.7rem;color:var(--muted)}.jd.on{border-color:var(--accent);background:var(--soft)}.tap .muted:last-child::after{content:" · اضغطي للمزيد ›"}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:30}.sheet.show{display:flex}.sheet>div{background:var(--card);width:100%;max-width:640px;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));line-height:2}.sheet h3{margin:0 0 4px;font-size:1.1rem;color:var(--accent)}.sheet .vn{color:var(--accent);font-weight:700;font-size:.8rem;margin-left:4px}.sheet .hl{background:color-mix(in srgb,var(--accent) 24%,transparent);border-radius:6px;padding:0 4px;font-weight:700}.sheet p{margin:0 0 10px}
+.ck{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;font-size:.88rem}.ck label{display:flex;align-items:center;gap:6px;padding:2px 0}.ck input{width:18px;height:18px;padding:0;flex:none}.gsum{font-weight:700;cursor:pointer;color:var(--accent);padding:6px 0}.fin{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.day .dots{position:absolute;bottom:3px;display:flex;gap:2px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);border:1px solid #fff}
+.day .ok{position:absolute;top:1px;left:3px;font-size:.6rem}
+.evr{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:.92rem}
+.sq2{width:14px;height:14px;border-radius:4px;flex:none}
+.chip{display:inline-block;margin:0 0 6px 6px;padding:3px 10px;border-radius:8px;font-size:.8rem;font-weight:600;background:color-mix(in srgb,var(--c) 22%,var(--card));border:1px solid var(--c)}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent);color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:9;max-width:92%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.note{font-size:.82rem;color:var(--muted);line-height:1.7}
+.rite{background:var(--soft);border-radius:10px;padding:6px 12px;margin:-2px 0 8px;font-size:.88rem}
+.rite summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.rite div{margin-top:6px;line-height:1.8}
+.jn{white-space:pre-wrap;margin-top:8px;line-height:1.8}
+#viewer{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:20;padding:10px}
+#viewer.show{display:flex}
+#viewer img{max-width:100%;max-height:100%;border-radius:10px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="toast"></div>
+<div id="viewer"></div>
+<div class="sheet" id="sheet"></div>
+<div class="tabs" id="tabs">
+  <button data-tab="today">اليوم</button><button data-tab="cal">التقويم</button><button data-tab="jr">المدونة</button><button data-tab="books">القراءة</button><button data-tab="report">التقارير</button><button data-tab="set">⚙️</button>
+</div>
+<script>
+/* محتوى: آيات وأقوال آباء وألحان */
+var VERSES=[{"ref": "مزمور 23: 1-6", "hl": [1, 1], "v": [[1, "الرب راعي فلا يعوزني شيء."], [2, "في مراع خضر يربضني. إلى مياه الراحة يوردني."], [3, "يرد نفسي. يهديني إلى سبل البر من أجل اسمه."], [4, "أيضا إذا سرت في وادي ظل الموت لا أخاف شرا لأنك أنت معي. عصاك وعكازك هما يعزيانني."], [5, "ترتب قدامي مائدة تجاه مضايقي. مسحت بالدهن رأسي. كأسي ريا."], [6, "إنما خير ورحمة يتبعانني كل أيام حياتي وأسكن في بيت الرب إلى مدى الأيام."]]}, {"ref": "يوحنا 3: 14-21", "hl": [16, 16], "v": [[14, "وكما رفع موسى الحية في البرية هكذا ينبغي أن يرفع ابن الإنسان"], [15, "لكي لا يهلك كل من يؤمن به بل تكون له الحياة الأبدية."], [16, "لأنه هكذا أحب الله العالم حتى بذل ابنه الوحيد لكي لا يهلك كل من يؤمن به بل تكون له الحياة الأبدية."], [17, "لأنه لم يرسل الله ابنه إلى العالم ليدين العالم بل ليخلص به العالم."], [18, "الذي يؤمن به لا يدان والذي لا يؤمن قد دين لأنه لم يؤمن باسم ابن الله الوحيد."], [19, "وهذه هي الدينونة إن النور قد جاء إلى العالم وأحب الناس الظلمة أكثر من النور لأن أعمالهم كانت شريرة."], [20, "لأن كل من يعمل السيآت يبغض النور ولا يأتي إلى النور لئلا توبخ أعماله."], [21, "وأما من يفعل الحق فيقبل إلى النور لكي تظهر أعماله أنها بالله معمولة."]]}, {"ref": "فيلبي 4: 4-13", "hl": [13, 13], "v": [[4, "افرحوا في الرب كل حين. وأقول أيضا افرحوا."], [5, "ليكن حلمكم معروفا عند جميع الناس. الرب قريب."], [6, "لا تهتموا بشيء بل في كل شيء بالصلاة والدعاء مع الشكر لتعلم طلباتكم لدى الله."], [7, "وسلام الله الذي يفوق كل عقل يحفظ قلوبكم وأفكاركم في المسيح يسوع."], [8, "أخيرا أيها الإخوة كل ما هو حق كل ما هو جليل كل ما هو عادل كل ما هو طاهر كل ما هو مسر كل ما صيته حسن إن كانت فضيلة وإن كان مدح ففي هذه افتكروا."], [9, "وما تعلمتموه وتسلمتموه وسمعتموه ورأيتموه في فهذا افعلوا وإله السلام يكون معكم."], [10, "ثم إني فرحت بالرب جدا لأنكم الآن قد أزهر أيضا مرة اعتناؤكم بي الذي كنتم تعتنونه، ولكن لم تكن لكم فرصة."], [11, "ليس أني أقول من جهة احتياج، فإني قد تعلمت أن أكون مكتفيا بما أنا فيه."], [12, "أعرف أن أتضع وأعرف أيضا أن أستفضل. في كل شيء وفي جميع الأشياء قد تدربت أن أشبع وأن أجوع وأن أستفضل وأن أنقص."], [13, "أستطيع كل شيء في المسيح الذي يقويني."]]}, {"ref": "مزمور 119: 105-112", "hl": [105, 105], "v": [[105, "سراج لرجلي كلامك ونور لسبيلي."], [106, "حلفت فأبره أن أحفظ أحكام برك."], [107, "تذللت إلى الغاية. يا رب أحيني حسب كلامك."], [108, "ارتض بمندوبات فمي يا رب، وأحكامك علمني."], [109, "نفسي دائما في كفي، أما شريعتك فلم أنسها."], [110, "الأشرار وضعوا لي فخا، أما وصاياك فلم أضل عنها."], [111, "ورثت شهاداتك إلى الدهر لأنها هي بهجة قلبي."], [112, "عطفت قلبي لأصنع فرائضك إلى الدهر إلى النهاية."]]}, {"ref": "متى 11: 25-30", "hl": [28, 28], "v": [[25, "في ذلك الوقت أجاب يسوع وقال أحمدك أيها الآب رب السماء والأرض لأنك أخفيت هذه عن الحكماء والفهماء وأعلنتها للأطفال."], [26, "نعم أيها الآب لأن هكذا صارت المسرة أمامك."], [27, "كل شيء قد دفع إلي من أبي وليس أحد يعرف الابن إلا الآب ولا أحد يعرف الآب إلا الابن ومن أراد الابن أن يعلن له."], [28, "تعالوا إلي يا جميع المتعبين والثقيلي الأحمال وأنا أريحكم."], [29, "احملوا نيري عليكم وتعلموا مني لأني وديع ومتواضع القلب فتجدوا راحة لنفوسكم."], [30, "لأن نيري هين وحملي خفيف."]]}, {"ref": "إشعياء 41: 8-13", "hl": [10, 10], "v": [[8, "وأما أنت يا إسرائيل عبدي، يا يعقوب الذي اخترته، نسل إبراهيم خليلي،"], [9, "الذي أمسكته من أطراف الأرض، ومن أقطارها دعوته، وقلت لك: أنت عبدي. اخترتك ولم أرفضك."], [10, "لا تخف لأني معك. لا تتلفت لأني إلهك. قد أيدتك وأعنتك وعضدتك بيمين بري."], [11, "إنه سيخزى ويخجل جميع المغتاظين عليك. يكون كلا شيء مخاصموك ويبيدون."], [12, "تفتش على منازعيك ولا تجدهم. يكون محاربوك كلا شيء وكالعدم."], [13, "لأني أنا الرب إلهك الممسك بيمينك القائل لك لا تخف. أنا أعينك."]]}, {"ref": "أمثال 3: 1-12", "hl": [5, 5], "v": [[1, "يا ابني، لا تنس شريعتي، بل ليحفظ قلبك وصاياي."], [2, "فإنها تزيدك طول أيام، وسني حياة وسلامة."], [3, "لا تدع الرحمة والحق يتركانك. تقلدهما على عنقك. اكتبهما على لوح قلبك."], [4, "فتجد نعمة وفطنة صالحة في أعين الله والناس."], [5, "توكل على الرب بكل قلبك وعلى فهمك لا تعتمد."], [6, "في كل طرقك اعرفه وهو يقوم سبلك."], [7, "لا تكن حكيما في عيني نفسك. اتق الرب وابعد عن الشر،"], [8, "فيكون شفاء لسرتك، وسقاء لعظامك."], [9, "أكرم الرب من مالك ومن كل باكورات غلتك."], [10, "فتمتلئ خزائنك شبعا وتفيض معاصرك مسطارا."], [11, "يا ابني لا تحتقر تأديب الرب ولا تكره توبيخه."], [12, "لأن الذي يحبه الرب يؤدبه، وكأب بابن يسر به."]]}, {"ref": "رومية 8: 26-39", "hl": [28, 28], "v": [[26, "وكذلك الروح أيضا يعين ضعفاتنا لأننا لسنا نعلم ما نصلي لأجله كما ينبغي ولكن الروح نفسه يشفع فينا بأنات لا ينطق بها."], [27, "ولكن الذي يفحص القلوب يعلم ما هو اهتمام الروح لأنه بحسب مشيئة الله يشفع في القديسين."], [28, "ونحن نعلم أن كل الأشياء تعمل معا للخير للذين يحبون الله الذين هم مدعوون حسب قصده."], [29, "لأن الذين سبق فعرفهم سبق فعينهم ليكونوا مشابهين صورة ابنه ليكون هو بكرا بين إخوة كثيرين."], [30, "والذين سبق فعينهم فهؤلاء دعاهم أيضا. والذين دعاهم فهؤلاء بررهم أيضا. والذين بررهم فهؤلاء مجدهم أيضا."], [31, "فماذا نقول لهذا. إن كان الله معنا فمن علينا."], [32, "الذي لم يشفق على ابنه بل بذله لأجلنا أجمعين كيف لا يهبنا أيضا معه كل شيء."], [33, "من سيشتكي على مختاري الله. الله هو الذي يبرر."], [34, "من هو الذي يدين. المسيح هو الذي مات بل بالحري قام أيضا الذي هو أيضا عن يمين الله الذي أيضا يشفع فينا."], [35, "من سيفصلنا عن محبة المسيح. أشدة أم ضيق أم اضطهاد أم جوع أم عري أم خطر أم سيف."], [36, "كما هو مكتوب إننا من أجلك نمات كل النهار. قد حسبنا مثل غنم للذبح."], [37, "ولكننا في هذه جميعها يعظم انتصارنا بالذي أحبنا."], [38, "فإني متيقن أنه لا موت ولا حياة ولا ملائكة ولا رؤساء ولا قوات ولا أمور حاضرة ولا مستقبلة"], [39, "ولا علو ولا عمق ولا خليقة أخرى تقدر أن تفصلنا عن محبة الله التي في المسيح يسوع ربنا."]]}, {"ref": "يوحنا 14: 25-31", "hl": [27, 27], "v": [[25, "بهذا كلمتكم وأنا عندكم."], [26, "وأما المعزي الروح القدس الذي سيرسله الآب باسمي فهو يعلمكم كل شيء ويذكركم بكل ما قلته لكم."], [27, "سلاما أترك لكم. سلامي أعطيكم. ليس كما يعطي العالم أعطيكم أنا. لا تضطرب قلوبكم ولا ترهب."], [28, "سمعتم أني قلت لكم أنا أذهب ثم آتي إليكم. لو كنتم تحبونني لكنتم تفرحون لأني قلت أمضي إلى الآب لأن أبي أعظم مني."], [29, "وقلت لكم الآن قبل أن يكون حتى متى كان تؤمنون."], [30, "لا أتكلم أيضا معكم كثيرا لأن رئيس هذا العالم يأتي وليس له في شيء."], [31, "ولكن ليفهم العالم أني أحب الآب وكما أوصاني الآب هكذا أفعل. قوموا ننطلق من ههنا."]]}, {"ref": "تسالونيكي الأولى 5: 14-24", "hl": [16, 18], "v": [[14, "ونطلب إليكم أيها الإخوة: أنذروا الذين بلا ترتيب. شجعوا صغار النفوس. أسندوا الضعفاء. تأنوا على الجميع."], [15, "انظروا أن لا يجازي أحد أحدا عن شر بشر بل كل حين اتبعوا الخير بعضكم لبعض وللجميع."], [16, "افرحوا كل حين."], [17, "صلوا بلا انقطاع."], [18, "اشكروا في كل شيء لأن هذه هي مشيئة الله في المسيح يسوع من جهتكم."], [19, "لا تطفئوا الروح."], [20, "لا تحتقروا النبوات."], [21, "امتحنوا كل شيء. تمسكوا بالحسن."], [22, "امتنعوا عن كل شبه شر."], [23, "وإله السلام نفسه يقدسكم بالتمام. ولتحفظ روحكم ونفسكم وجسدكم كاملة بلا لوم عند مجيء ربنا يسوع المسيح."], [24, "أمين هو الذي يدعوكم الذي سيفعل أيضا."]]}, {"ref": "مزمور 46: 1-11", "hl": [1, 1], "v": [[1, "الله لنا ملجأ وقوة. عونا في الضيقات وجد شديدا."], [2, "لذلك لا نخشى ولو تزحزحت الأرض ولو انقلبت الجبال إلى قلب البحار."], [3, "تعج وتجيش مياهها. تتزعزع الجبال بطموها. سلاه."], [4, "نهر سواقيه تفرح مدينة الله مقدس مساكن العلي."], [5, "الله في وسطها فلن تتزعزع. يعينها الله عند إقبال الصبح."], [6, "عجت الأمم. تزعزعت الممالك. أعطى صوته ذابت الأرض."], [7, "رب الجنود معنا. ملجأنا إله يعقوب. سلاه."], [8, "هلموا انظروا أعمال الله، كيف جعل خربا في الأرض."], [9, "مسكن الحروب إلى أقصى الأرض. يكسر القوس ويقطع الرمح. المركبات يحرقها بالنار."], [10, "كفوا واعلموا أني أنا الله. أتعالى بين الأمم. أتعالى في الأرض."], [11, "رب الجنود معنا. ملجأنا إله يعقوب. سلاه."]]}, {"ref": "متى 6: 25-34", "hl": [33, 33], "v": [[25, "لذلك أقول لكم لا تهتموا لحياتكم بما تأكلون وبما تشربون ولا لأجسادكم بما تلبسون. أليست الحياة أفضل من الطعام والجسد أفضل من اللباس."], [26, "انظروا إلى طيور السماء. إنها لا تزرع ولا تحصد ولا تجمع إلى مخازن. وأبوكم السماوي يقوتها. ألستم أنتم بالحري أفضل منها."], [27, "ومن منكم إذا اهتم يقدر أن يزيد على قامته ذراعا واحدة."], [28, "ولماذا تهتمون باللباس. تأملوا زنابق الحقل كيف تنمو. لا تتعب ولا تغزل."], [29, "ولكن أقول لكم إنه ولا سليمان في كل مجده كان يلبس كواحدة منها."], [30, "فإن كان عشب الحقل الذي يوجد اليوم ويطرح غدا في التنور يلبسه الله هكذا أفليس بالحري جدا يلبسكم أنتم يا قليلي الإيمان."], [31, "فلا تهتموا قائلين ماذا نأكل أو ماذا نشرب أو ماذا نلبس."], [32, "فإن هذه كلها تطلبها الأمم. لأن أباكم السماوي يعلم أنكم تحتاجون إلى هذه كلها."], [33, "لكن اطلبوا أولا ملكوت الله وبره وهذه كلها تزاد لكم."], [34, "فلا تهتموا للغد لأن الغد يهتم بما لنفسه. يكفي اليوم شره."]]}, {"ref": "مزمور 27: 1-6", "hl": [1, 1], "v": [[1, "الرب نوري وخلاصي ممن أخاف. الرب حصن حياتي ممن أرتعب."], [2, "عندما اقترب إلي الأشرار ليأكلوا لحمي مضايقي وأعدائي عثروا وسقطوا."], [3, "إن نزل علي جيش لا يخاف قلبي. إن قامت علي حرب ففي ذلك أنا مطمئن."], [4, "واحدة سألت من الرب وإياها ألتمس أن أسكن في بيت الرب كل أيام حياتي لكي أنظر إلى جمال الرب وأتفرس في هيكله."], [5, "لأنه يخبئني في مظلته في يوم الشر. يسترني بستر خيمته. على صخرة يرفعني."], [6, "والآن يرتفع رأسي على أعدائي حولي، فأذبح في خيمته ذبائح الهتاف. أغني وأرنم للرب."]]}, {"ref": "غلاطية 6: 7-10", "hl": [9, 9], "v": [[7, "لا تضلوا. الله لا يشمخ عليه. فإن الذي يزرعه الإنسان إياه يحصد أيضا."], [8, "لأن من يزرع لجسده فمن الجسد يحصد فسادا ومن يزرع للروح فمن الروح يحصد حياة أبدية."], [9, "فلا نفشل في عمل الخير لأننا سنحصد في وقته إن كنا لا نكل."], [10, "فإذا حسبما لنا فرصة فلنعمل الخير للجميع ولاسيما لأهل الإيمان."]]}, {"ref": "متى 5: 1-12", "hl": [8, 8], "v": [[1, "ولما رأى الجموع صعد إلى الجبل فلما جلس تقدم إليه تلاميذه."], [2, "ففتح فاه وعلمهم قائلا."], [3, "طوبى للمساكين بالروح لأن لهم ملكوت السماوات."], [4, "طوبى للحزانى لأنهم يتعزون."], [5, "طوبى للودعاء، لأنهم يرثون الأرض."], [6, "طوبى للجياع والعطاش إلى البر لأنهم يشبعون."], [7, "طوبى للرحماء لأنهم يرحمون."], [8, "طوبى للأنقياء القلب لأنهم يعاينون الله."], [9, "طوبى لصانعي السلام لأنهم أبناء الله يدعون."], [10, "طوبى للمطرودين من أجل البر لأن لهم ملكوت السماوات."], [11, "طوبى لكم إذا عيروكم وطردوكم وقالوا عليكم كل كلمة شريرة من أجلي كاذبين."], [12, "افرحوا وتهللوا لأن أجركم عظيم في السماوات فإنهم هكذا طردوا الأنبياء الذين قبلكم."]]}, {"ref": "العبرانيين 13: 5-8", "hl": [8, 8], "v": [[5, "لتكن سيرتكم خالية من محبة المال. كونوا مكتفين بما عندكم، لأنه قال: «لا أهملك ولا أتركك»."], [6, "حتى إننا نقول واثقين الرب معين لي فلا أخاف. ماذا يصنع بي إنسان."], [7, "اذكروا مرشديكم الذين كلموكم بكلمة الله. انظروا إلى نهاية سيرتهم فتمثلوا بإيمانهم."], [8, "يسوع المسيح هو هو أمسا واليوم وإلى الأبد."]]}, {"ref": "مزمور 34: 1-10", "hl": [8, 8], "v": [[1, "أبارك الرب في كل حين. دائما تسبيحه في فمي."], [2, "بالرب تفتخر نفسي. يسمع الودعاء فيفرحون."], [3, "عظموا الرب معي ولنعل اسمه معا."], [4, "طلبت إلى الرب فاستجاب لي ومن كل مخاوفي أنقذني."], [5, "نظروا إليه واستناروا ووجوههم لم تخجل."], [6, "هذا المسكين صرخ، والرب استمعه، ومن كل ضيقاته خلصه."], [7, "ملاك الرب حال حول خائفيه وينجيهم."], [8, "ذوقوا وانظروا ما أطيب الرب. طوبى للرجل المتوكل عليه."], [9, "اتقوا الرب يا قديسيه لأنه ليس عوز لمتقيه."], [10, "الأشبال احتاجت وجاعت وأما طالبو الرب فلا يعوزهم شيء من الخير."]]}, {"ref": "كورنثوس الثانية 12: 7-10", "hl": [9, 9], "v": [[7, "ولئلا أرتفع بفرط الإعلانات أعطيت شوكة في الجسد ملاك الشيطان ليلطمني لئلا أرتفع."], [8, "من جهة هذا تضرعت إلى الرب ثلاث مرات أن يفارقني."], [9, "فقال لي تكفيك نعمتي لأن قوتي في الضعف تكمل. فبكل سرور أفتخر بالحري في ضعفاتي لكي تحل علي قوة المسيح."], [10, "لذلك أسر بالضعفات والشتائم والضرورات والاضطهادات والضيقات لأجل المسيح. لأني حينما أنا ضعيف فحينئذ أنا قوي."]]}, {"ref": "يعقوب 4: 6-10", "hl": [8, 8], "v": [[6, "ولكنه يعطي نعمة أعظم. لذلك يقول يقاوم الله المستكبرين وأما المتواضعون فيعطيهم نعمة."], [7, "فاخضعوا لله. قاوموا إبليس فيهرب منكم."], [8, "اقتربوا إلى الله فيقترب إليكم. نقوا أيديكم أيها الخطاة وطهروا قلوبكم يا ذوي الرأيين."], [9, "اكتئبوا ونوحوا وابكوا. ليتحول ضحككم إلى نوح وفرحكم إلى غم."], [10, "اتضعوا قدام الرب فيرفعكم."]]}, {"ref": "لوقا 1: 26-38", "hl": [37, 37], "v": [[26, "وفي الشهر السادس أرسل جبرائيل الملاك من الله إلى مدينة من الجليل اسمها ناصرة"], [27, "إلى عذراء مخطوبة لرجل من بيت داود اسمه يوسف. واسم العذراء مريم."], [28, "فدخل إليها الملاك وقال سلام لك أيتها المنعم عليها. الرب معك. مباركة أنت في النساء."], [29, "فلما رأته اضطربت من كلامه وفكرت ما عسى أن تكون هذه التحية."], [30, "فقال لها الملاك لا تخافي يا مريم لأنك قد وجدت نعمة عند الله."], [31, "وها أنت ستحبلين وتلدين ابنا وتسمينه يسوع."], [32, "هذا يكون عظيما وابن العلي يدعى ويعطيه الرب الإله كرسي داود أبيه."], [33, "ويملك على بيت يعقوب إلى الأبد ولا يكون لملكه نهاية."], [34, "فقالت مريم للملاك كيف يكون هذا وأنا لست أعرف رجلا."], [35, "فأجاب الملاك وقال لها الروح القدس يحل عليك وقوة العلي تظللك. فلذلك أيضا القدوس المولود منك يدعى ابن الله."], [36, "وهوذا إليصابات نسيبتك هي أيضا حبلى بابن في شيخوختها وهذا هو الشهر السادس لتلك المدعوة عاقرا."], [37, "لأنه ليس شيء غير ممكن لدى الله."], [38, "فقالت مريم هوذا أنا أمة الرب. ليكن لي كقولك. فمضى من عندها الملاك."]]}];
+var FATHERS=[{"q": "إلهي... إنك صنعتنا لأجلك... لذلك يبقى قلبنا مضطربًا قلقًا عديم الراحة على الدوام حتى يستريح بك!", "who": "القديس أغسطينوس", "src": "أقوال القديس أغسطينوس – الله كل حياتي (الاعترافات ١: ١)", "p": "إلهي... ليتني أعرفك، يا من أنت تعرفني. ليتني أعرفك يا قوة نفسي!!\nإلهي... لقد جعلت نفسي قدرة على أن تسع جلالك غير المحدود لئلا يكون لها شيئًا يقدر أن يملأها سواك!\nإلهي... إنك صنعتنا لأجلك... لذلك يبقى قلبنا مضطربًا قلقًا عديم الراحة على الدوام حتى يستريح بك!", "url": "https://st-takla.org/Full-Free-Coptic-Books/FreeCopticBooks-015-Church-Fathers-Sayings/002-St-Augustine/Oghostinos-Quotes-006-God-is-Life.html"}, {"q": "ربّ، قد تأخرت كثيرًا في حبك، أيها الجمال الفائق في القدم والدائم إلى الأبد.", "who": "القديس أغسطينوس", "src": "الاعترافات – كتاب ١٠ (متأخرًا أحببتك)", "p": "أثبت فيَّ يا رب لئلا أقع.\nأعطني يا رب أن أعرفك كما تعرفني أنت.\nربّ، قد تأخرت كثيرًا في حبك، أيها الجمال الفائق في القدم والدائم إلى الأبد.", "url": "https://st-takla.org/books/fr-athnasius-fahmy/patrology/augustinus.html"}, {"q": "ليتني أحبك يا إلهي لأنك أحببتني أولًا!", "who": "القديس أغسطينوس", "src": "أقوال القديس أغسطينوس – عطش النفس إلى الله", "p": "عندما نفرح في الصلاة عندما يهدأ فكرنا لا بمقتنيات العالم بل بنور الحق...\nعندئذ تفرح نفوسنا بالله ولا تكون بعيدة عنه لأنه كما يقول \"به نحيا ونتحرك ونوجد\" (أع17:28)، وكأنه كأخ وكقريب، كصديق لي!\nإلهي إني أحبك وشوقي هو أن تزداد محبتي لك على الدوام!\nبالحقيقة أنت أحلي من الشهد وأفضل من اللبن وأكثر ضياء من كل نور\nالذهب والفضة والأحجار الكريمة لا تقارن بك في داخل قلبي!\nكل مسرات العالم لا تظهر لي إلا كرائحة كريهة وبلا طعم إذ قد تذوقت عذوبتك مرة ورأيت جمال بيتك!\nأيها النار الإلهي، يا من لهيبك لا ينقطع بل دائم الحرارة!\nأيها الحب الدائم الحرارة، يا من لا تفتر قط!\nأيها الحب الإلهي احتضني! امتلكني بكليتي فالتصق بك تمامًا...!\nليتني أحبك يا إلهي لأنك أحببتني أولًا!", "url": "https://st-takla.org/Full-Free-Coptic-Books/FreeCopticBooks-015-Church-Fathers-Sayings/002-St-Augustine/Oghostinos-Quotes-007-Eager-for-God.html"}, {"q": "رحيم القلب هو الذي يقدم صلاته كل ساعة مصحوبة بالدموع حتى من أجل الذين يؤذونه.", "who": "القديس مار إسحق السريانى", "src": "النسكيات – عن القلب الرحيم", "p": "رحيم القلب هو الذي يقدم صلاته كل ساعة مصحوبة بالدموع حتى من أجل الذين يؤذونه.\nمن يرحم فقيرًا تتلقفه عناية الله، ومن يفتقر من أجل الله يجد كنوزًا لا تفرغ.\nالناسك بلا رحمة كالشجرة بلا ثمر.\nأظهر لظالميك عظمة رحمتك بأن تجازيهم بدل الشر خيرًا.\nلا تبغض الخاطئ بل أبغض خطاياه، وصلَ من أجله متشبهًا بالمسيح.", "url": "https://st-takla.org/books/fr-athnasius-fahmy/patrology/marieshac.html"}, {"q": "الصمت هو سر الدهر الآتي، أما الكلام فأداة هذا العالم.", "who": "القديس مار إسحق السريانى", "src": "النسكيات – الصمت والاتضاع والتوبة", "p": "الصمت هو سر الدهر الآتي، أما الكلام فأداة هذا العالم.\nإن كنت محبًّا للحق، كن محبًّا للصمت فالصمت يجعلك تنير كالشمس.\nفكما أن الملح يناسب جميع الأطعمة هكذا التواضع يناسب كل فضيلة.\nتواضع في علوك، ولا تتعظم في حقارتك.\nالتوبة هي أم الحياة.\nليست خطية بلا مغفرة إلا التي بلا توبة.\nالتوبة لا تتوقف إلا بالموت.", "url": "https://st-takla.org/books/fr-athnasius-fahmy/patrology/marieshac.html"}, {"q": "حياتنا وموتنا هما مع قريبنا، فإن ربحنا قريبنا نربح الله، وإن أعثرنا قريبنا نخطئ ضد المسيح.", "who": "الأنبا أنطونيوس", "src": "من كلمات القديس أنطونيوس الكبير (من أقوال الآباء الرهبان)", "p": "حياتنا وموتنا هما مع قريبنا، فإن ربحنا قريبنا نربح الله، وإن أعثرنا قريبنا نخطئ ضد المسيح.\nأحزن البعض أجسادهم بالنسك، وبسبب عدم التمييز فهم بعيدون عن الله.\nيأتي وقت فيه يصاب البشر بالجنون، فإن رأوا إنسانًا غير مجنون، يهاجمونه، قائلين: أنت مجنون، إنك لست مثلنا.\nالطاعة مع الزهد يهبان البشر سلطانًا على وحوش البرية.", "url": "https://st-takla.org/Saints/Coptic-Orthodox-Saints-Biography/Coptic-Saints-Story_332.html"}, {"q": "كتابي أيها الفلاسفة هو الطبيعة، ففيها اقرأ لغة الله.", "who": "الأنبا أنطونيوس", "src": "تاريخ الكنيسة لسقراط (كما أورده كتاب الباترولوجي)", "p": "حسنًا، ماذا تقولون؟ أيهما جاء أولًا: العقل أم حروف الكتابة؟\nمن كان له عقل سليم فلا يحتاج إلى حروف!\nكتابي أيها الفلاسفة هو الطبيعة، ففيها اقرأ لغة الله.", "url": "https://st-takla.org/books/fr-athnasius-fahmy/patrology/anthonius.html"}, {"q": "إن لم يضع الراهب في قلبه أنه خاطئ فصلواته لن يقبلها الله.", "who": "الأنبا موسى الأسود", "src": "توجيهات أرسلها أنبا موسى إلى أنبا بيمين", "p": "مَنْ يتذكر خطاياه لا يُخطئ كثيرًا، ومَنْ لا يتذكرها يفسد بها.\nإن لذّ لك الزنى فحاربه بالاتضاع وأَلْقِ بنفسك أمام الله فتستريح.\nإن لم يضع الراهب في قلبه أنه خاطئ فصلواته لن يقبلها الله.\nأربع قواعد رئيسية يلزم مراعاتها: الصمت، ومراعاة وصايا الله، والاتضاع، وسدّ احتياج المسكين.", "url": "https://st-takla.org/books/anba-macarious/st-moses/quotes.html"}, {"q": "لهذا فإن مخلص الجميع المحب كلمة الله أخذ لنفسه جسدًا وكإنسان مشي بين الناس", "who": "البابا أثناسيوس الرسولي", "src": "تجسد الكلمة – فقرة ١٥", "p": "وكما أن المعلم الرحيم الذي يعني بتلاميذه إذا لم يستفد بعضهم من المواد العالية\nينزل إلى مستواهم ويدرسهم على أية الحالات بمناهج ابسط هكذا فعل أيضًا كلمة الله\nلأنه إذ رأى أن البشر قد رفضوا التأمل في الله وبعيون متجهة إلى أسفل كما لو كانت قد غطست في العمق\nكانوا يبحثون عن الله في الطبيعة وفي عالم الحس مدعين آلهة لأنفسهم من البشر المائتين ومن الشياطين\nلهذا فإن مخلص الجميع المحب كلمة الله أخذ لنفسه جسدًا وكإنسان مشي بين الناس\nوقابل حواس كل البشر في منتصف الطريق لكي يستطيع كإنسان أن يحول البشر إلى ذاته\nويركز حواسهم في شخصه ومن ثم إذ يراه الناس كإنسان فإنه يقنعهم بالأعمال التي عملها\nانه ليس إنسانًا فحسب بل هو الله أيضًا وكلمة الله الحقيقي وحكمته...", "url": "https://st-takla.org/Full-Free-Coptic-Books/FreeCopticBooks-015-Church-Fathers-Sayings/001-St-Athanasius/Asanasios-Quotes-007-Level.html"}, {"q": "إن مريم لم تلد إنسانًا عاديًا بل ابن الله المتجسد لذلك هي حقًا أم الرب وأم الله", "who": "البابا كيرلس الكبير (عمود الدين)", "src": "من أقوال القديس كيرلس – الدفاع عن لاهوت المسيح ومجمع أفسس", "p": "إن مريم لم تلد إنسانًا عاديًا بل ابن الله المتجسد لذلك هي حقًا أم الرب وأم الله\nإن الكلمة كائن قبل الدهور نقول إنه ولد منها بالجسد كجسد كل واحد منا\nلكن وإن كان قد هبط إلى حدودنا ولبس صورة العبد إلا أنه في علو لاهوته وربوبيته بالطبيعة\nهكذا بالحقيقة تألم كلمة الله بالجسد، وذُبح وانحنى بالصليب", "url": "https://st-takla.org/books/fr-athnasius-fahmy/patrology/cerelus.html"}, {"q": "كثيرًا ما تكلمت وندمت، أما عن السكوت فلم أندم قط.", "who": "الأنبا أرسانيوس", "src": "من كلماته المأثورة (بستان الرهبان)", "p": "تأمل يا أرساني فيما خرجت لأجله!\nإن طلبنا الله يظهر ذاته لنا، وإن أمسكنا به يبقى ملاصقًا لنا.\nكثيرًا ما تكلمت وندمت، أما عن السكوت فلم أندم قط.\nالله يعلم إني أحبكم، ولكنني لا أستطيع أن أكون مع الله والناس", "url": "https://st-takla.org/Saints/Coptic-Orthodox-Saints-Biography/Coptic-Saints-Story_120.html"}, {"q": "الوحدة هي حفظ العينين والأذنين واللسان والاشتغال بالقراءة والصلاة.", "who": "الأنبا مقار الكبير", "src": "من أقواله وتعاليمه", "p": "أجلس في قلايتك ولا تكن بينك وبين أحد خُلطة وابك على خطاياك، وأنت تخلص.\nأحفظوا ألسنتكم وذلك بألا تقولوا على أخوتكم شرًا.\nلأن الذي يقول على أخيه يغضب الله الساكن فيه.\nالوحدة هي حفظ العينين والأذنين واللسان والاشتغال بالقراءة والصلاة.\nوالوحدة هي مرآه تبين للإنسان عيوبه.\nلا تؤذ أحد ولا تحكم على أحد احفظ هذه الكلمات وأنت تخلص.", "url": "https://st-takla.org/books/fr-athnasius-fahmy/patrology/macarius.html"}, {"q": "قوة المسيحية تكمن في الوداعة والاحتمال وليس في القهر.", "who": "القديس يوحنا ذهبي الفم", "src": "من أقواله", "p": "الكنيسة ليست مكانًا لصياغة الذهب والفضة بل هي مكان اجتماع الملائكة.\nالمسيح كان منتصرًا وهو مصلوب وليس وهو صالب.\nجسد الرب هو مذبحك ومثل هذا المذبح يمكنك أن تراه أينما سرت سواء في الطريق أو الميادين العامة ويمكنك أن تقدم ذبائحك عليه في كل وقت.\nالمحبة هي هدف ومعنى المسيحية.\nالمسيح أتى لا ليحطم الطبيعة البشرية بل ليصحح إرادتنا.\nقوة المسيحية تكمن في الوداعة والاحتمال وليس في القهر.", "url": "https://st-takla.org/books/fr-athnasius-fahmy/patrology/goldenmouth.html"}, {"q": "لا تدن أحد ولا تقع بإنسان والله يهب لك الهدوء والنياح في القلاية.", "who": "الأنبا بيمن", "src": "من أقوال القديس الأنبا بيمن – علاج الغضب وعدم الإدانة", "p": "إذا لأم إنسان نفسه حينئذ يكون أخوه عنده أكرم منه وأفضل منه\nوإذا ظن في نفسه انه صالح حينئذ يكون أخوه وعنده حقيرًا ومهانًا ويقع فيه.\nإن كنت تريد أن تجد نياحًا ههنا وفي الآخرة\nفقل في نفسك في كل أمر أنا من أنا ولا تدن إنسانًا.\nلا تدن أحد ولا تقع بإنسان والله يهب لك الهدوء والنياح في القلاية.", "url": "https://st-takla.org/Full-Free-Coptic-Books/FreeCopticBooks-015-Church-Fathers-Sayings/011-St-Bemen/Bimen-Quotes-002-Anger.html"}, {"q": "يا ثيؤدور، اذهب وكن رحيمًا نحو الجميع، لأن الرحمة قد وجدت حظوة في عينيْ الرب", "who": "الأنبا بموا", "src": "من أقوال الأنبا بموا (بستان الرهبان)", "p": "ولكن احفظا فضيلة المحبة الفائقة، فهي أهم الفضائل، فتكونا متأكدين من خلاصكما\nما تصنعانه بالتأكيد حسن جدًا\nيا ثيؤدور، اذهب وكن رحيمًا نحو الجميع، لأن الرحمة قد وجدت حظوة في عينيْ الرب", "url": "https://st-takla.org/Saints/Coptic-Orthodox-Saints-Biography/Coptic-Saints-Story_476.html"}, {"q": "إن كنت لا تحتمل المحنة، فكيف تحتمل العظمة؟", "who": "القديس مار أفرام السرياني", "src": "في عدم الانتقال من موضع إلى موضع", "p": "الأمانة (أي الإيمان) هي أم كل عمل صالح\nلا ينبغي أن نتبع أفكارنا بلا تمييز، لأننا لا نعرف ما يوافقنا كما تقول الحكمة.\nفإن لم نغلب هذين الأمرين فإننا أينما مضينا نصادف في ذاتنا الذين يحاربوننا.\nإن كنت لا تحتمل المحنة، فكيف تحتمل العظمة؟", "url": "https://st-takla.org/Full-Free-Coptic-Books/FreeCopticBooks-015-Church-Fathers-Sayings/017-St-Ephram-the-Syrian/Mar-Ephram-Quotes-002-Moving.html"}];
+</script>
+<script>
+var KEY="spiritual-v1";
+var S={days:{},plans:[]};
+try{var r0=localStorage.getItem(KEY);if(r0)S=JSON.parse(r0)||S}catch(e){}
+S.days=S.days||{};S.plans=S.plans||[];S.set=S.set||{theme:"auto"};S.events=S.events||[];S.chal=S.chal||[];S.bks=S.bks||[];S.notified=S.notified||{};
+if(!S.v){S.seasons=(S.seasons||[]).filter(function(s){return s.id!=="s1"&&s.id!=="s2"});S.v=2}
+S.seasons=S.seasons||[];S.bp=S.bp||[];
+if((S.v||0)<3){(S.chal||[]).forEach(function(c){if(!c.items||!c.items.length)return;var nn=Math.max(1,Math.ceil(c.items.length/(Math.round((new Date(c.end+"T12:00:00")-new Date(c.start+"T12:00:00"))/864e5)+1)));S.bp.push({id:c.id,title:c.title,items:c.items.slice(),start:c.start,end:c.end,N:nn});Object.keys(S.days).forEach(function(k){var d=S.days[k];if(d.chal&&d.chal[c.id]){(d.bp=d.bp||{})[c.id]=nn}})});S.chal=[];S.v=3}
+if(!S.first)S.first=ds(new Date());
+
+var ITEMS=[["p1","صلاة باكر","🌅",0,"صلاة باكر"],["p2","صلاة الغروب والنوم","🌃",0,"الغروب والنوم"],["mass","القداس","⛪",1,"القداس"],["bible","قراءة الكتاب المقدس","📖",0,"الكتاب المقدس"],["tas","التسبحة","🎶",1,"التسبحة"],["book","قراءة كتاب روحي","📚",0,"كتاب روحي"],["retreat","الخلوة","🕯️",1,"الخلوة"],["conf","الاعتراف","🙏",1,"الاعتراف"]];
+var ORDER=["p1","p2","bible","mass","book","tas","retreat","conf"];
+var COL={p1:"#ff9500",p2:"#3b6cff",mass:"#ff3d6e",bible:"#00b36b",tas:"#a23df0",book:"#00a6ff",retreat:"#f2a900",conf:"#6a5cff"};
+var REQ=4,COL0=JSON.parse(JSON.stringify(COL));
+var tab="today",bsec="bible",rmode="week",roff=0,coff=0,jf="all",cur=ds(new Date()),sel=cur,DI=null;
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("المساحة امتلت. امسحي بعض الصور القديمة.")}}
+function pad(n){return String(n).padStart(2,"0")}
+function ds(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function pr(k){return new Date(k+"T12:00:00")}
+function addD(k,n){var d=pr(k);d.setDate(d.getDate()+n);return ds(d)}
+function diff(a,b){return Math.round((pr(b)-pr(a))/864e5)}
+function fmtE(k,o){return pr(k).toLocaleDateString("en-US",o)}
+function fmt(k,o){return pr(k).toLocaleDateString("ar-EG",o)}
+function num(n){return Number(n).toLocaleString("ar-EG",{useGrouping:false})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function active(k){return S.plans.filter(function(p){return p.start<=k&&k<=p.end})}
+function range(p,k){var n=diff(p.start,p.end)+1,i=diff(p.start,k);return[Math.floor(i*p.pages/n)+1,Math.floor((i+1)*p.pages/n)]}
+function size(r){return Math.max(0,r[1]-r[0]+1)}
+function pc(d,id){return d&&((d.book&&d.book.plans&&d.book.plans[id])||(d.retreat&&d.retreat.plans&&d.retreat.plans[id]))}
+function dayInfo(k){var d=S.days[k]||{},c=0,o=0;ITEMS.forEach(function(i){if(d[i[0]]&&d[i[0]].done){if(i[3])o++;else c++}});
+  var ch=d.bible?+d.bible.ch||0:0,pg=0;if(d.bp)for(var z in d.bp)ch+=+d.bp[z]||0;active(k).forEach(function(p){if(pc(d,p.id))pg+=size(range(p,k))});
+  if(d.bk)for(var q in d.bk)pg+=+d.bk[q]||0;return{c:c,o:o,ch:ch,pg:pg}}
+function planRead(p){var s=0;for(var k=p.start;k<=p.end;k=addD(k,1)){var d=S.days[k];if(pc(d,p.id))s+=size(range(p,k))}return s}
+function upd(id,fn){if(cur!==ds(new Date()))return;var d=S.days[cur]||(S.days[cur]={});var o=d[id]||(d[id]={});fn(o);save()}
+function photos(id,a){return'<div class="ph">'+(a||[]).map(function(s,i){return'<img src="'+s+'" data-rm="'+id+':'+i+'" alt="">'}).join("")+'<label class="addph">＋ صورة<input type="file" accept="image/*" multiple hidden data-f="'+id+'"></label></div>'}
+function resize(f,cb){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var m=900,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.6))};im.src=fr.result};fr.readAsDataURL(f)}
+var PD=null;
+function twice(b,key,fn){if(PD===key){PD=null;fn();return}PD=key;if(!b.dataset.o)b.dataset.o=b.textContent;b.textContent="اضغطي تاني للحذف";setTimeout(function(){if(PD===key){PD=null;if(b.isConnected)b.textContent=b.dataset.o}},5000)}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.className="show";clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=""},3800)}
+
+/* ===== التاريخ القبطي والأعياد ===== */
+var CM=["توت","بابه","هاتور","كيهك","طوبة","أمشير","برمهات","برمودة","بشنس","بؤونة","أبيب","مسرى","النسيء"];
+function rdOf(k){var p=k.split("-");return Math.floor(Date.UTC(+p[0],+p[1]-1,+p[2])/864e5)+719163}
+function kOf(n){var d=new Date((n-719163)*864e5);return d.getUTCFullYear()+"-"+pad(d.getUTCMonth()+1)+"-"+pad(d.getUTCDate())}
+function c2rd(y,m,d){return 103604+365*(y-1)+Math.floor(y/4)+30*(m-1)+d}
+function cop(k){var n=rdOf(k),y=Math.floor((4*(n-103605)+1463)/1461),m=Math.floor((n-c2rd(y,1,1))/30)+1;return[y,m,n+1-c2rd(y,m,1)]}
+function easterRD(y){var a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,t=d+e+114;return rdOf(y+"-"+pad(Math.floor(t/31))+"-"+pad(t%31+1))+13}
+var ORD=["الأول","الثاني","الثالث","الرابع","الخامس","السادس"];
+var KS=["بشارة الملاك لزكريا بيوحنا المعمدان","بشارة الملاك للعذراء بالمسيح","زيارة السيدة العذراء لأليصابات","ميلاد القديس يوحنا المعمدان"];
+var FIX={
+101:["عيد النيروز (رأس السنة القبطية)","🎉","#d35400"],
+117:["عيد الصليب (اليوم الأول)","✝️","#c0392b"],118:["عيد الصليب (اليوم الثاني)","✝️","#c0392b"],119:["عيد الصليب (اليوم الثالث)","✝️","#c0392b"],
+428:["برمون الميلاد","🕯️","#8e44ad"],710:["عيد ظهور الصليب المقدس (في وسط الصوم الكبير)","✝️","#c0392b",1,"بتصلّي الكنيسة عشية الصليب مساء اليوم السابق، وفي القداس بتتزيّن الكنيسة بصلبان من الورد الطبيعي وبتتضاء شمعة فوق الصليب ويحملها الآباء. العيد ده ابتدأ في أيام الإمبراطور هرقل سنة ٦٢٨م، والعيد الأول ١٧ توت. (٢٩ برمهات هو عيد البشارة وليس الصليب)"],
+429:["عيد الميلاد المجيد","⭐","#c9a227"],
+506:["عيد الختان","👶","#16a085"],510:["برمون الغطاس","💧","#2980b9"],511:["عيد الغطاس المجيد","🕊️","#2980b9"],513:["عرس قانا الجليل","🍷","#8e2a5e"],
+608:["دخول المسيح الهيكل","🏛️","#16a085"],729:["عيد البشارة","📯","#2980b9"],
+924:["دخول المسيح أرض مصر","🐪","#d35400"],1105:["عيد الرسل","🔥","#c0392b"],
+1213:["عيد التجلي","☀️","#e1a100"],1216:["إصعاد جسد العذراء","🌹","#d6336c"]};
+var RL="ألحان صيامية خاشعة (زي «تي شوري»)، وسجود (مطانيات) كتير في رفع بخور باكر وعشية، وقراءات ونبوات خاصة بكل أحد، والقداس بيتأخر شوية مراعاةً للصوم الانقطاعي.";
+function LS(t){return"موضوع الأحد: "+t+". "+RL}
+function KH(t){return"موضوع الأحد: "+t+". الصلوات بتتقال باللحن الفرايحي طول الخماسين، وهي فترة فرح مفيهاش صوم."}
+var LC="#5b3a8c",KC="#d4a017";
+var CR='<svg class="cr" viewBox="0 0 10 14" aria-hidden="true"><path fill="currentColor" d="M4 0h2v3.6h3.2v2H6V14H4V5.6H.8v-2H4z"/></svg>';
+var MOV={"-69":["صوم يونان – اليوم الأول","🐟","#2f8fa0"],"-68":["صوم يونان – اليوم الثاني","🐟","#2f8fa0"],"-67":["صوم يونان – اليوم الثالث","🐟","#2f8fa0"],"-66":["عيد نينوى","🐟","#2f8fa0"],
+"-56":["أحد الرفاع (الصدقة والصلاة والصوم)","🤲",LC,1,"قراءاته عن أركان العبادة المقبولة: الصدقة والصلاة والصوم. وبعده بيبدأ الصوم الكبير يوم الاثنين."],
+"-55":["بداية الصوم الكبير",CR,LC,1,"الصوم الكبير ٥٥ يوم (٨ أسابيع). صوم انقطاعي لحد الساعة ٣ العصر لمن يقدر أو حسب إرشاد أبونا الكاهن، وبعده أكل نباتي وبقوليات من غير أسماك. "+RL],
+"-49":["أحد الكنوز (الأحد الأول من الصوم)","💰",LC,1,LS("تحويل الأنظار عن عبادة المال لعبادة الله")],
+"-42":["أحد التجربة (الأحد الثاني من الصوم)","🛡️",LC,1,LS("كيف ينتصر المؤمن على إبليس، بمثال انتصار المسيح في التجربة")],
+"-35":["أحد الابن الضال (الأحد الثالث من الصوم)","🏠",LC,1,LS("كيف يقبل الله التائب")],
+"-28":["أحد السامرية – أحد النصف (الأحد الرابع من الصوم)","💧",LC,1,LS("تسليح الخاطئ بكلمة الله")],
+"-21":["أحد المخلّع (الأحد الخامس من الصوم)","🛏️",LC,1,LS("الخاطئ الذي شفاه المخلص")],
+"-14":["أحد المولود أعمى – التناصير (الأحد السادس من الصوم)","👁️",LC,1,LS("فتح عيني الأعمى رمز الاستنارة بالمعمودية")],
+"-9":["جمعة ختام الصوم","🕯️",LC,1,"بتتصلى بطقس آحاد الصوم (بيجمع بين طقس الأيام والآحاد). تنفرد الجمعة دي بسر مسحة المرضى «القنديل العام»: ٧ فتائل في الزيت (رمز كمال مواهب الروح القدس)، و٧ صلوات: المرضى، المسافرين، أهوية السماء، ثمرات الأرض، الراقدين، المعوزين، رئيس البلاد. والزيت بيترشم على الجبهة والحنجرة واليدين. وبيتعمل قبل أسبوع الآلام لأنه مفيش قنديل في الأسبوع ده."],
+"-7":["أحد الشعانين (الأحد السابع من الصوم)","🌿","#2e7d32",1,"استقبال المسيح ملكًا. في نهاية قداس أحد الشعانين بيتصلى الجناز العام، وبعدها في أسبوع الآلام بيمتنع رفع البخور والجنازات."],
+"-6":["اثنين البصخة","🕊️","#8b1a1a"],"-5":["ثلاثاء البصخة","🕊️","#8b1a1a"],"-4":["أربعاء البصخة","🕊️","#8b1a1a"],
+"-3":["خميس العهد","🍞","#8b1a1a"],"-2":["الجمعة العظيمة","🖤","#3a3a3a"],"-1":["سبت النور","🕯️","#8b1a1a"],
+"0":["عيد القيامة المجيد","🌅","#c0392b",0,"بداية الخماسين المقدسة: الصلوات باللحن الفرايحي لمدة ٥٠ يوم، وبتعبّر عن ظهورات المسيح لتلاميذه بعد القيامة."],"1":["شم النسيم","🌷","#27ae60"],
+"7":["أحد توما (الأحد الأول من الخماسين)","🌟",KC,1,KH("الثبات في الإيمان")],
+"14":["أحد الخبز (الأحد الثاني من الخماسين)","🍞",KC,1,KH("المسيح خبز الحياة، سر الإفخارستيا")],
+"21":["أحد الارتواء – ينبوع الحياة (الأحد الثالث من الخماسين)","💧",KC,1,KH("المسيح ينبوع الحياة (السامرية)")],
+"28":["أحد النور (الأحد الرابع من الخماسين)","💡",KC,1,KH("انتقال المؤمنين من الظلمة إلى النور")],
+"35":["أحد الطريق (الأحد الخامس من الخماسين)","🛤️",KC,1,KH("المسيح الطريق والحق والحياة")],
+"42":["أحد الفرح (الأحد السادس من الخماسين)","😊",KC,1,KH("الفرح وانتظار الروح القدس بعد الصعود")],
+"39":["عيد الصعود المجيد","☁️","#2980b9",0,"بعد الصعود بتتعمل دورة احتفالية جوّه الهيكل بس لمدة ٩ أيام لحد العنصرة."],
+"49":["عيد العنصرة – الأحد السابع (الروح القدس)","🔥","#c0392b",1,"حلول الروح القدس، وميلاد الكنيسة. بيتصلى فيه صلاة السجدة، والمؤمنين بيصلّوها ساجدين، وبتبدأ في الكنائس بعد القداس مساءً."],
+"50":["بداية صوم الرسل","🌾","#2e7d5b"]};
+function ic(s){return s.charAt(0)==="<"?"\u271D":s}
+function hyHTML(k){return""}
+function rite(x){return"";var hy=hyHTML(x[5]);if(!x[4]&&!hy)return"";return'<details class="rite"><summary>الطقس</summary><div>'+(x[4]?esc(x[4]):"")+hy+'</div></details>'}
+var MK={"-69":"jonah","-68":"jonah","-67":"jonah","-66":"jonah","-56":"raf3a","-55":"lentStart","-49":"lentSun","-42":"lentSun","-35":"lentSun","-28":"lentSun","-21":"lentSun","-14":"lentSun","-9":"lentFri","-7":"palm","-6":"holyWeek","-5":"holyWeek","-4":"holyWeek","-3":"thursday","-2":"goodFriday","-1":"holySat","0":"easter","1":"shamm","7":"pentSun","14":"pentSun","21":"pentSun","28":"pentSun","35":"pentSun","42":"pentSun","39":"ascension","49":"pentecost","50":"apostlesFast"};
+var SEK={"صوم الميلاد":"nativityFast","صوم العذراء":"virginFast"};
+var SK={102:"johnBaptist",1002:"johnBaptist",312:"archangel",315:"saintMartyr",325:"saintMartyr",408:"saintMartyr",501:"saintMartyr",512:"saintMartyr",823:"saintMartyr",830:"saintMartyr",1113:"saintMartyr",1124:"saintMartyr",324:"saintAscetic",522:"saintAscetic",602:"saintAscetic",929:"saintAscetic",1024:"saintAscetic",1107:"saintAscetic",1108:"saintAscetic",1007:"saintAscetic",521:"virginSaint",724:"virginSaint",901:"virginSaint"};
+var SAI="تذكار من السنكسار القبطي.";
+var SAINTS={102:"استشهاد القديس يوحنا المعمدان",312:"عيد رئيس الملائكة الجليل ميخائيل",315:"استشهاد القديس مارمينا العجائبي",324:"نياحة الأنبا تكلا هيمانوت",325:"استشهاد القديس مرقوريوس أبي سيفين",408:"استشهاد القديسة بربارة",501:"استشهاد القديس استفانوس رئيس الشمامسة",512:"استشهاد القديسة دميانة",521:"نياحة السيدة العذراء",522:"نياحة القديس الأنبا أنطونيوس",602:"نياحة القديس الأنبا بولا أول السواح",724:"ظهور السيدة العذراء بالزيتون",823:"استشهاد القديس مارجرجس أمير الشهداء",830:"استشهاد القديس مرقس الرسول",901:"ميلاد السيدة العذراء",929:"نياحة القديس سمعان العمودي",1002:"ميلاد القديس يوحنا المعمدان",1007:"نياحة البابا أثناسيوس الرسولي",1024:"نياحة القديس الأنبا موسى الأسود",1107:"نياحة الأنبا شنودة رئيس المتوحدين",1108:"نياحة القديس الأنبا بيشوي",1113:"استشهاد القديسة مارينا",1124:"استشهاد القديس أبانوب النهيسي"};
+var evC={},seC={};
+function eventsAt(k){if(evC[k])return evC[k];
+  var c=cop(k),cm=c[1],cd=c[2],n=rdOf(k),y=+k.slice(0,4),o=n-easterRD(y),L=[];
+  var f=FIX[cm*100+cd];if(f){var g=f.slice(0,5);g[5]="fix"+(cm*100+cd);L.push(g)}
+  var m=MOV[o];if(m){var g2=m.slice(0,5);g2[5]=MK[o];L.push(g2)}
+  var sa=SAINTS[cm*100+cd];if(sa)L.push([sa,CR,"#8a6d4b",0,SAI,SK[cm*100+cd]]);
+  if(pr(k).getDay()===0&&(cm===3||cm===4)){var df=c2rd(c[0],4,29)-n;if(df>0&&df<=28){var i=3-Math.floor((df-1)/7);L.push(["أحد كيهك "+ORD[i]+": "+KS[i],"🕯️","#b8862d",1,"قراءات آحاد كيهك من الإصحاح الأول من إنجيل لوقا. كيهك شهر التسبيح، وبتتصلى فيه تسبحة كيهك.","kiahk"])}}
+  return evC[k]=L}
+function inSeason(s,k){var a=s.start,b=s.end;if(s.rec){var m=k.slice(5);a=a.slice(5);b=b.slice(5);return a<=b?(m>=a&&m<=b):(m>=a||m<=b)}return a<=k&&k<=b}
+function seasonsAt(k){if(seC[k])return seC[k];
+  var c=cop(k),cm=c[1],cd=c[2],n=rdOf(k),y=+k.slice(0,4),E=easterRD(y),o=n-E,L=[];
+  if((cm===3&&cd>=16)||(cm===4&&cd<=28))L.push(["صوم الميلاد","🌿","#7b5aa6"]);
+  if(cm===4)L.push(["شهر كيهك","🕯️","#b8862d"]);
+  if(o>=-69&&o<=-67)L.push(["صوم يونان","🐟","#2f8fa0"]);
+  if(o>=-55&&o<=-1)L.push(["الصوم الكبير","\u271D\uFE0E","#5b3a8c"]);
+  if(o>=-6&&o<=-1)L.push(["أسبوع الآلام","🕊️","#8b1a1a"]);
+  if(o>=0&&o<=49)L.push(["الخماسين المقدسة","🌅","#d4a017"]);
+  var ce=cop(kOf(E))[0],ep=c2rd(ce,11,5);
+  if(o>=50&&n<ep)L.push(["صوم الرسل ("+(ep-E-50)+" يوم)","🌾","#2e7d5b"]);
+  if(cm===12&&cd<=15)L.push(["صوم العذراء","🌹","#2a7fb8"]);
+  S.seasons.forEach(function(s){if(inSeason(s,k))L.push([s.name,s.emoji||"✨",s.color])});
+  return seC[k]=L}
+function myEvents(k){var dw=pr(k).getDay();return S.events.filter(function(e){if(k<e.date)return false;if(k===e.date)return true;
+  if(e.rep==="weekly")return pr(e.date).getDay()===dw;if(e.rep==="monthly")return e.date.slice(8)===k.slice(8);if(e.rep==="yearly")return e.date.slice(5)===k.slice(5);return false})
+  .sort(function(a,b){return(a.time||"")<(b.time||"")?-1:1})}
+
+/* ===== رسائل التشجيع ===== */
+var TOASTS=["كويس! خطوة حلوة 💛","ربنا يقويكِ 🙏","ثبات جميل 🌿","كمّلي، إنتِ ماشية صح ✨","قربتي تخلّصي 🌟"];
+var DONE=[
+"برافو عليكِ! 🎉 خلّصتي يوم كامل مع ربنا. كل صلاة وكل قراية النهارده بتبني فيكِ حاجة جميلة حتى لو مش شايفاها دلوقتي. ربنا يفرّح قلبك وتنامي في سلامه 🕊️",
+"يوم جميل بجد 🌟 إنك بتختاري تقعدي مع ربنا كل يوم وسط الزحمة دي، ده مش حاجة صغيرة. هو شايفك وفرحان بيكِ. كمّلي كده وهو هيكمّل معاكِ ❤️",
+"برافو عليكِ 👏 النهارده كسبتي وقت مع ربنا مفيش حاجة تعوّضه. الأيام الصغيرة دي هي اللي بتعمل حياة روحية قوية. ربنا يباركك ويحفظك 🌿",
+"شيء يفرّح! 🎊 التزامك النهارده شهادة إن قلبك متعلّق بربنا. ولو فيه يوم تعبتي فيه أو فاتك حاجة، متزعليش، هو بيستناكِ وبيبدأ معاكِ من جديد في كل صباح 🌅",
+"ربنا يعوضك تعب محبتك 💛 كل خطوة عملتيها النهارده مكتوبة قدامه. نامي مطمنة إن اليوم ده اتقدّس بصلاتك وقرايتك 🌃",
+"يوم مليان نعمة 🙏 الاستمرار هو السر، وإنتِ شاطرة فيه. ربنا يديكِ سلام وفرح يملوا قلبك ويفضلوا معاكِ طول الأسبوع ✨",
+"عظيم قوي! 🏆 مش بس خلّصتي أنشطتك، إنتِ كمان بتربّي عادة هتفضل معاكِ العمر كله. ربنا يشجعك ويقويكِ، وكمّلي بنفس الحب 🌹",
+"تسلم روحك وقلبك الجميل 🕊️ خلّصتي كل حاجة النهارده! خدي نفس عميق واشكري ربنا على اليوم ده، وارتاحي، وبكرة يوم جديد مع إلهك الحنون 💫"];
+var MILE={3:"٣ أيام ورا بعض! 🔥 العادة الحلوة بتبدأ تتكوّن، كمّلي!",7:"أسبوع كامل متواصل! 🏅 ده إنجاز كبير، ربنا يفرح بيكِ.",14:"أسبوعين من غير انقطاع! 🌟 إنتِ بقيتي مثال في الالتزام.",21:"٢١ يوم! 💎 العادة اتثبّتت، ربنا يقويكِ أكتر.",30:"شهر كامل مع ربنا كل يوم! 👑 يا رب يبارك فيكِ ويديكِ حياة مليانة سلام.",40:"٤٠ يوم! ✝️ زي صيام السيد المسيح، ثباتك مفرّح جدًا.",50:"٥٠ يوم متتالية! 🔥 مبارك لكِ الثبات.",100:"١٠٠ يوم! 🎊 مش ممكن، ربنا يبارك قلبك وتعبك الجميل."};
+
+function applyTheme(){var r=document.documentElement,t=S.set.theme,cc=S.set.col||{};for(var k in COL0)COL[k]=cc[k]||COL0[k];if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);
+  var a=seasonsAt(cur),c=S.set.acc||(a.length?a[a.length-1][2]:null);
+  if(c){r.style.setProperty("--accent",c);r.style.setProperty("--soft","color-mix(in srgb,"+c+" 16%,var(--card))")}else{r.style.removeProperty("--accent");r.style.removeProperty("--soft")}
+  var bg=S.set.bgc,cd=S.set.cardc,lu=function(h){var m=/^#?(..)(..)(..)$/.exec(h);if(!m)return 1;return(.299*parseInt(m[1],16)+.587*parseInt(m[2],16)+.114*parseInt(m[3],16))/255};
+  ["--bg","--bgimg","--card","--text","--muted","--line"].forEach(function(k){r.style.removeProperty(k)});
+  if(bg||cd){var dk=lu(cd||bg)<.5;if(bg){r.style.setProperty("--bg",bg);r.style.setProperty("--bgimg","none")}
+    if(cd)r.style.setProperty("--card",cd);else if(dk)r.style.setProperty("--card","color-mix(in srgb,"+bg+" 85%,#fff)");else r.style.setProperty("--card","#ffffff");
+    r.style.setProperty("--text",dk?"#f2f2f2":"#1f2a24");r.style.setProperty("--muted",dk?"#b8b8b8":"#5f6b64");r.style.setProperty("--line",dk?"rgba(255,255,255,.2)":"rgba(0,0,0,.15)");
+    r.style.setProperty("--soft","color-mix(in srgb,var(--accent) 16%,var(--card))")}
+  document.body.style.backgroundImage=S.set.bg?"url("+S.set.bg+")":""}
+function streak(){var k=ds(new Date()),n=0;if(dayInfo(k).c<REQ)k=addD(k,-1);while(dayInfo(k).c>=REQ){n++;k=addD(k,-1)}return n}
+function msg(i){var m=["يلا نبدأ يومنا بصلاة 🙏","بداية حلوة، كمّلي 💪","ماشية كويس، ربنا يقويكِ 🌿","باقي خطوة واحدة بس 🌟","كمّلتي كل أنشطة اليوم 🎉"];var s=m[Math.min(i.c,m.length-1)];var st=streak();if(st>1)s+=" · 🔥 "+st+" أيام متتالية";return s}
+function daily(){var n=Math.floor(pr(cur)/864e5),vi=n%VERSES.length,fi=n%FATHERS.length,v=VERSES[vi],f=FATHERS[fi];
+  var vt=v.v.filter(function(x){return x[0]>=v.hl[0]&&x[0]<=v.hl[1]}).map(function(x){return x[1]}).join(" "),vr=v.ref.split(":")[0]+": "+(v.hl[0]===v.hl[1]?v.hl[0]:v.hl[0]+"-"+v.hl[1]);
+  return'<div class="card q tap" data-vs="'+vi+'"><div class="muted">📖 آية اليوم</div><div>'+esc(vt)+'</div><div class="muted">— '+esc(vr)+'</div></div><div class="card q tap" data-fa="'+fi+'"><div class="muted">🕊️ من أقوال الآباء</div><div>'+esc(f.q)+'</div><div class="muted">— '+esc(f.who)+'</div></div>'}
+function evBan(x,pre){return'<div class="ban" style="--c:'+x[2]+'"><span>'+(pre||"")+x[1]+" "+esc(x[0])+'</span></div>'}
+
+/* ===== التنبيهات ===== */
+function reminders(){var now=new Date(),t=ds(now),h=now.getHours(),out=[],d=S.days[t]||{};
+  var mn=now.getHours()*60+now.getMinutes(),tm=function(v,df){var q=/^(\d+):(\d+)$/.exec(v||"");return q?+q[1]*60+ +q[2]:df};
+  if(mn>=tm(S.set.tp1,240)&&h<12&&!(d.p1&&d.p1.done))out.push({day:t,key:t+"p1",title:"صلاة باكر 🌅",txt:"وقت صلاة باكر 🙏"});
+  if(mn>=tm(S.set.tp2,1080)&&!(d.p2&&d.p2.done))out.push({day:t,key:t+"p2",title:"الغروب والنوم 🌃",txt:"وقت صلاة الغروب والنوم 🙏"});
+  var lc="";Object.keys(S.days).forEach(function(k){if(k<=t&&S.days[k].conf&&S.days[k].conf.done&&k>lc)lc=k});
+  if(lc){var dd=diff(lc,t);if(dd>=21)out.push({day:t,key:"conf"+lc+(dd>=30?"b":"a"),title:"الاعتراف 🙏",txt:(dd>=30?"عدّى شهر":"عدّى "+dd+" يوم")+" من آخر اعتراف ("+fmt(lc,{day:"numeric",month:"long"})+"). المفروض بين ٣ أسابيع وشهر، كلّمي أبونا وحدّدي ميعاد 🙏"})}
+  else out.push({day:t,key:"conft"+t.slice(0,7),title:"الاعتراف 🙏",txt:"سجّلي آخر مرة اعترفتي فيها (علّمي مربع الاعتراف في اليوم ده) وأنا أحسب لك الميعاد الجاي"});
+  var mn=now.getHours()*60+now.getMinutes(),tm=function(v,df){var q=/^(\d+):(\d+)$/.exec(v||"");return q?+q[1]*60+ +q[2]:df};
+  if(mn>=tm(S.set.tb,300)&&!(d.bible&&d.bible.done)){var bl=planLines(t).filter(function(x){return x.t.indexOf("📖")===0}).map(function(x){return x.t.slice(3)+": "+x.l});
+    out.push({day:t,key:t+"rb",title:"الكتاب المقدس 📖",txt:bl.length?"قراءة النهارده — "+bl.join(" · "):"لسه ماقريتيش الكتاب المقدس النهارده"})}
+  if(mn>=tm(S.set.tk,360)&&!(d.book&&d.book.done)&&bkAct(t).length){var kl=planLines(t).filter(function(x){return x.t.indexOf("📚")===0}).map(function(x){return x.t.slice(3)+": "+x.l});
+    out.push({day:t,key:t+"rk",title:"الكتاب الروحي 📚",txt:kl.length?"قراءة النهارده — "+kl.join(" · "):"لسه ماقريتيش الكتاب الروحي النهارده"})}
+  var y=addD(t,-1);
+  if(y>=S.first){var dy=S.days[y]||{};[["p2","صلاة الغروب والنوم"],["bible","الكتاب المقدس"],["book","الكتاب الروحي"]].forEach(function(i){if(!(dy[i[0]]&&dy[i[0]].done))out.push({day:y,key:y+"m"+i[0],title:"فاتك امبارح 💛",txt:"امبارح فاتك: "+i[1]})})}
+  return out}
+function notify(t,b,tag){try{if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(function(r){r.showNotification(t,{body:b,tag:tag,icon:"icon-192.png",dir:"rtl",lang:"ar"})})}else new Notification(t,{body:b,tag:tag})}catch(e){try{new Notification(t,{body:b})}catch(_){}}}
+function drawRem(){var el=document.getElementById("rem");if(!el)return;var t=ds(new Date());
+  el.innerHTML=cur===t?reminders().map(function(x){return'<div class="ban warn"><span>🔔 '+esc(x.txt)+'</span>'+'</div>'}).join(""):""}
+function checkRem(){var now=new Date(),t=ds(now),mins=now.getHours()*60+now.getMinutes(),ok=S.set.notif&&window.Notification&&Notification.permission==="granted",ch=false;
+  if(ok){reminders().forEach(function(x){if(!S.notified[x.key]){S.notified[x.key]=1;ch=true;notify(x.title,x.txt,x.key)}});
+    [7,1].forEach(function(off){eventsAt(addD(t,off)).forEach(function(x,i){if(off===7&&!x[3])return;var key="w"+off+t+i;if(!S.notified[key]){S.notified[key]=1;ch=true;notify("🔔 "+(off===7?"بعد أسبوع":"بكرة"),ic(x[1])+" "+x[0],key)}})});
+    myEvents(t).forEach(function(e){if(!e.time)return;var p=e.time.split(":"),st=+p[0]*60+ +p[1],at=st-(+e.lead||0),key="ev"+e.id+t;
+      if(mins>=at&&mins<=st+60&&!S.notified[key]){S.notified[key]=1;ch=true;notify("🔔 "+e.title,"الساعة "+e.time,key)}})}
+  if(ch)save();
+  if(t!==checkRem.last){var was=checkRem.last;checkRem.last=t;if(was&&cur===was){cur=t;sel=t}if(was)render()}else drawRem()}
+
+/* ===== الواجهات ===== */
+var XP="";
+function tile(it,o,d){var id=it[0],c=COL[id],ex=id==="bible"||id==="book"||id==="retreat";
+  return'<div class="card tile sq'+(ex?" xp":"")+(XP===id?" open":"")+'" style="--c:'+c+'"'+(ex?' data-x="'+id+'"':"")+'><div class="em">'+it[2]+'</div><div class="nm">'+it[4]+'</div><button class="chk'+(o.done?" on":"")+'" data-t="'+id+'">'+(o.done?"✓":"")+'</button></div>'}
+function detail(it,o,d){var id=it[0],c=COL[id],h;
+  h='<div class="card tile wide" style="--c:'+c+'"><div class="top"><button class="chk'+(o.done?" on":"")+'" data-t="'+id+'">'+(o.done?"✓":"")+'</button><div class="nm"><span class="em">'+it[2]+'</span> '+it[1]+'</div></div>';
+  if(id==="bible")h+=bpHTML()+'<label class="row">قراءة حرة: عدد الأصحاحات <input type="number" min="0" inputmode="numeric" data-ch value="'+(o.ch||"")+'"></label><input type="text" data-ref placeholder="قرأتي إيه؟ (مثلاً: يوحنا ٣)" value="'+esc(o.ref||"")+'" style="margin-top:8px"><textarea data-note data-c="bible" placeholder="اكتبي تعليقك على اللي قرأتيه..." style="margin-top:10px">'+esc(o.note||"")+'</textarea>'+photos("bible",o.img);
+  if(id==="book"||id==="retreat"){
+    (id==="book"?[]:active(cur).filter(function(p){return p.type==="retreat"})).forEach(function(p){var r=range(p,cur),n=size(r);
+      h+='<label class="plan"><input type="checkbox" data-c="'+id+'" data-pl="'+p.id+'"'+(o.plans&&o.plans[p.id]?" checked":"")+'><span>'+(p.type==="retreat"?'<span class="tag">خلوة</span> ':"")+esc(p.title)+" — "+(n?"من صفحة "+r[0]+" إلى "+r[1]+" ("+n+")":"يوم راحة")+'</span></label>'});
+    if(id==="book")h+=bkHTML();h+='<textarea data-note data-c="'+id+'" placeholder="اكتبي تعليقك على اللي قرأتيه..." style="margin-top:10px">'+esc(o.note||"")+'</textarea>'+photos(id,o.img)}
+  return h+'</div>'}
+function viewToday(){
+  var d=S.days[cur]||{},inf=dayInfo(cur),isT=cur===ds(new Date()),cp=cop(cur);
+  var h='<div class="nav"><button data-d="-1">→</button><b>'+(isT?"اليوم · ":"")+fmt(cur,{weekday:"long",day:"numeric",month:"long"})+'<div class="muted">'+num(cp[2])+" "+CM[cp[1]-1]+" "+num(cp[0])+' للشهداء</div></b>'+(isT?'<button style="visibility:hidden" disabled>←</button>':'<button data-d="1">←</button>')+'</div>';
+  if(!isT)h+='<div style="text-align:center;margin:-4px 0 10px"><button class="sm" data-today>رجوع لليوم</button></div>';
+  if(isT&&!window.OM)h+=openMsg();
+  h+='<div class="bar"><div style="width:'+inf.c/REQ*100+'%"></div></div>'+(isT?'<div class="msg">'+msg(inf)+'</div>':"")+'<div id="rem"></div>';
+  eventsAt(cur).forEach(function(x){h+=evBan(x)+rite(x)});
+  seasonsAt(cur).forEach(function(s){h+='<div class="ban" style="--c:'+s[2]+'"><span>'+esc(s[1])+" "+esc(s[0])+'</span></div>'});
+  if(isT){var nx=addD(cur,1),sn=seasonsAt(cur).map(function(s){return s[0]});
+    eventsAt(addD(cur,7)).forEach(function(x){if(x[3])h+=evBan(x,"🔔 بعد أسبوع: ")});
+    eventsAt(nx).forEach(function(x){h+=evBan(x,"🔔 بكرة: ")});
+    seasonsAt(nx).forEach(function(s){if(sn.indexOf(s[0])<0)h+='<div class="ban" style="--c:'+s[2]+'"><span>🔔 بكرة بداية '+esc(s[0])+'</span></div>'})}
+  var me=myEvents(cur);
+  if(me.length){h+='<div class="card"><b>📌 مواعيدي</b>';me.forEach(function(e){h+='<div class="evr"><span class="sq2" style="background:'+esc(e.color||"#2f87b5")+'"></span>'+(e.time?'<b>'+esc(e.time)+'</b>':"")+" "+esc(e.title)+'</div>'});h+='</div>'}
+  if(isT)h+=daily();
+  var big=["p1","p2","bible","book"],sm=["mass","tas","retreat","conf"],T=function(id){return tile(ITEMS.filter(function(x){return x[0]===id})[0],d[id]||{},d)};
+  h+='<div class="tiles t4">'+big.map(T).join("")+'</div><div class="tiles t4">'+sm.map(T).join("")+'</div>';
+  if(XP)h+=detail(ITEMS.filter(function(x){return x[0]===XP})[0],d[XP]||{},d);
+  h+=riteToday();
+  return h}
+function viewCal(){
+  var b=new Date(),m0=new Date(b.getFullYear(),b.getMonth()+coff,1),y=m0.getFullYear(),mo=m0.getMonth(),fd=m0.getDay(),nd=new Date(y,mo+1,0).getDate(),today=ds(b);
+  var h='<div class="nav"><button data-co="-1">→</button><b>'+m0.toLocaleDateString("en-US",{month:"long",year:"numeric"})+'</b><button data-co="1">←</button></div><div class="cal">';
+  ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(function(w){h+='<div class="wd">'+w+'</div>'});
+  for(var i=0;i<fd;i++)h+='<div></div>';
+  var ag="",chips={};
+  for(var d=1;d<=nd;d++){var k=ds(new Date(y,mo,d)),ev=eventsAt(k),se=seasonsAt(k),mine=myEvents(k),stl="",cl="day";
+    if(ev.length){cl+=" ev";stl='background:'+ev[0][2]}else if(se.length)stl='background:color-mix(in srgb,'+se[se.length-1][2]+' 30%,var(--card))';
+    if(k===today)cl+=" today";if(k===sel)cl+=" sel";
+    h+='<button class="'+cl+'" style="'+stl+'" data-day="'+k+'">'+(dayInfo(k).c>=REQ?'<span class="ok">✅</span>':"")+'<span>'+d+'</span>'+(ev.length?'<span class="em">'+ev[0][1]+'</span>':"")+(planLines(k).length?'<span class="rdm">📖</span>':"")+(mine.length?'<span class="dots">'+mine.slice(0,3).map(function(e){return'<i class="dot" style="background:'+esc(e.color||"#2f87b5")+'"></i>'}).join("")+'</span>':"")+'</button>';
+    ev.forEach(function(x){ag+='<div class="evr"><span class="sq2" style="background:'+x[2]+'"></span><b>'+d+'</b> '+x[1]+" "+esc(x[0])+'</div>'});
+    se.forEach(function(s){chips[s[0]]=s})}
+  h+='</div>';
+  var cs=Object.keys(chips).map(function(n){var s=chips[n];return'<span class="chip" style="--c:'+s[2]+'">'+esc(s[1])+" "+esc(s[0])+'</span>'}).join("");
+  if(cs)h+='<div>'+cs+'</div>';
+  var ev2=eventsAt(sel),me=myEvents(sel),se2=seasonsAt(sel),cp=cop(sel);
+  h+='<div class="card"><b>'+fmtE(sel,{weekday:"long",day:"numeric",month:"long"})+'</b><div class="muted">'+cp[2]+" "+CM[cp[1]-1]+'</div>';
+  ev2.forEach(function(x){h+='<div class="evr"><span class="sq2" style="background:'+x[2]+'"></span>'+x[1]+" "+esc(x[0])+'</div>'+rite(x)});
+  se2.forEach(function(s){h+='<div class="evr"><span class="sq2" style="background:'+s[2]+';opacity:.55"></span>'+esc(s[0])+'</div>'});
+  planLines(sel).forEach(function(x){h+='<div class="evr"><span class="sq2" style="background:#00a37a"></span><span style="flex:1">'+esc(x.t)+' — '+esc(x.l)+(x.d?' ✅':'')+'</span></div>'});
+  me.forEach(function(e){h+='<div class="evr"><span class="sq2" style="background:'+esc(e.color||"#2f87b5")+'"></span><span style="flex:1">'+(e.time?'<b>'+esc(e.time)+'</b> ':"")+esc(e.title)+(e.rep&&e.rep!=="none"?' <span class="muted">(متكرر)</span>':"")+'</span><button class="sm red" data-dele="'+e.id+'">حذف</button></div>'});
+  h+=(sel<=ds(new Date())?'<button class="sm" style="margin-top:8px" data-go="'+sel+'">افتحي اليوم ده</button>':"")+'</div>';
+  h+='<form id="ef" class="card"><b>➕ موعد خاص يوم '+fmtE(sel,{day:"numeric",month:"long"})+'</b><input name="title" placeholder="اسم الموعد" required style="margin-top:8px"><div class="grid" style="margin-top:8px"><label class="muted">الوقت<input name="time" type="time"></label><label class="muted">نبّهيني قبلها<select name="lead"><option value="0">في الميعاد</option><option value="15">١٥ دقيقة</option><option value="30">٣٠ دقيقة</option><option value="60">ساعة</option></select></label></div>'
+   +'<div class="grid" style="margin-top:8px"><select name="rep"><option value="none">مرة واحدة</option><option value="weekly">كل أسبوع</option><option value="monthly">كل شهر</option><option value="yearly">كل سنة</option></select><input name="color" type="color" value="#2f87b5" style="padding:2px;height:42px"></div><button class="pri" type="submit">إضافة الموعد</button></form>';
+  h+='<h2>أعياد ومناسبات الشهر</h2><div class="card">'+(ag||'<div class="empty">مفيش مناسبات الشهر ده</div>')+'</div>';
+  return h}
+function viewSet(){var st=S.set,o=function(v,t){return'<option value="'+v+'"'+(st.theme===v?" selected":"")+'>'+t+'</option>'};
+  var np=window.Notification?Notification.permission:"x";
+  var h='<h2>التنبيهات</h2><div class="card"><div class="muted">'+(st.notif&&np==="granted"?"✅ التنبيهات شغّالة":"التنبيهات مش مفعّلة")+'</div><button class="pri" data-notif style="margin-top:6px">🔔 تفعيل التنبيهات</button><div class="grid" style="margin-top:8px"><label class="muted">صلاة باكر<input type="time" data-tp1 value="'+(st.tp1||"04:00")+'"></label><label class="muted">الغروب والنوم<input type="time" data-tp2 value="'+(st.tp2||"18:00")+'"></label><label class="muted">الكتاب المقدس<input type="time" data-tb value="'+(st.tb||"05:00")+'"></label><label class="muted">الكتاب الروحي<input type="time" data-tk value="'+(st.tk||"06:00")+'"></label></div><div class="note" style="margin-top:8px">التنبيه بيوصل لما التطبيق يكون مفتوح أو شغّال في الخلفية. لو عايزة تنبيهات ثابتة حتى والتطبيق مقفول، استخدمي «إضافة للتقويم» تحت.</div></div>'
+  +'<h2>تقويم الموبايل</h2><div class="card"><button class="pri" data-ics style="margin-top:0">📅 إضافة المواسم والأعياد لتقويم الموبايل</button><div class="note" style="margin-top:8px">بينزّل ملف تفتحيه فيتضاف في تقويم الجهاز (٣ سنين قدّام)، وفيه تنبيه قبل كل عيد بيوم.</div></div>'
+  +'<h2>الألوان</h2><div class="card"><div class="grid">'+ITEMS.map(function(it){return'<label class="muted" style="display:flex;align-items:center;gap:8px"><input type="color" data-col="'+it[0]+'" value="'+COL[it[0]]+'" style="width:44px;height:36px;padding:2px;flex:none"> '+it[4]+'</label>'}).join("")+'<label class="muted" style="display:flex;align-items:center;gap:8px"><input type="color" data-acc value="'+(S.set.acc||"#00a37a")+'" style="width:44px;height:36px;padding:2px;flex:none"> لون التطبيق</label><label class="muted" style="display:flex;align-items:center;gap:8px"><input type="color" data-bgc value="'+(S.set.bgc||"#e9faf3")+'" style="width:44px;height:36px;padding:2px;flex:none"> الخلفية</label><label class="muted" style="display:flex;align-items:center;gap:8px"><input type="color" data-cardc value="'+(S.set.cardc||"#ffffff")+'" style="width:44px;height:36px;padding:2px;flex:none"> البوكسات</label></div><button class="sm" data-rstcol style="margin-top:8px">الألوان الأصلية</button></div>'
+  +'<h2>الشكل</h2><div class="card"><label class="muted">الوضع<select data-th>'+o("auto","زي الجهاز")+o("light","فاتح")+o("dark","غامق")+'</select></label>'
+  +'<div class="row"><label class="addph" style="width:auto;padding:0 12px">🖼️ اختاري خلفية<input type="file" accept="image/*" hidden data-bg></label>'+(st.bg?'<button class="sm red" data-rmbg>شيلي الخلفية</button>':"")+'</div></div>'
+  +'<h2>نسخة احتياطية</h2><div class="card"><div class="note">البيانات محفوظة على الجهاز ده بس. لنقلها بين الموبايل والتابلت: صدّري نسخة من هنا وافتحيها في الجهاز التاني.</div><div class="grid" style="margin-top:8px"><button class="pri" data-bk style="margin:0">⬇️ تصدير</button><label class="pri" style="margin:0;text-align:center;cursor:pointer">⬆️ استيراد<input type="file" accept=".json,application/json" hidden data-imp></label></div></div>'
+  +(DI?'<h2>تثبيت التطبيق</h2><div class="card"><button class="pri" data-inst style="margin-top:0">📲 تثبيت على الشاشة الرئيسية</button></div>':'<h2>تثبيت التطبيق</h2><div class="card note">أندرويد (Chrome): القائمة ⋮ ← «تثبيت التطبيق». آيفون/آيباد (Safari): زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</div>')
+  +'<h2>مواسم ومناسبات</h2><form id="sf" class="card"><input name="name" placeholder="اسم الموسم أو المناسبة" required><div class="grid" style="margin-top:8px"><label class="muted">من<input name="start" type="date" required></label><label class="muted">إلى<input name="end" type="date" required></label></div>'
+  +'<div class="row"><input name="emoji" placeholder="🌿" style="width:70px"><input name="color" type="color" value="#7b5aa6" style="width:60px;padding:2px"><label><input name="rec" type="checkbox" style="width:auto" checked> كل سنة</label></div><button class="pri" type="submit">إضافة</button></form>';
+  S.seasons.forEach(function(s){h+='<div class="card top"><div class="nm"><span style="color:'+esc(s.color)+'">●</span> '+esc(s.emoji||"")+" "+esc(s.name)+'<div class="muted">'+fmt(s.start,{day:"numeric",month:"short"})+" ← "+fmt(s.end,{day:"numeric",month:"short"})+(s.rec?" · كل سنة":"")+'</div></div><button class="sm red" data-dels="'+s.id+'">حذف</button></div>'});
+  h+='<div class="note" style="margin-top:12px">المواسم والأعياد المتحركة (القيامة، الصوم الكبير، الصعود، العنصرة، صوم الرسل…) بتتحسب أوتوماتيك لكل سنة. الأعياد الثابتة بتتحسب بالتاريخ القبطي، فممكن تتحرك يوم في التاريخ الميلادي في بعض السنين.</div>';
+  return h}
+function jrWhat(id,k,o){var a=[];
+  if(id==="bible"){S.bp.forEach(function(p){var n=lgd(p,k);if(n>0){var b0=lgBefore(p,k);a.push(esc(p.title)+": "+esc(rngLbl(p.items,b0+1,b0+n)))}});if(o.ref&&o.ref.trim())a.push(esc(o.ref.trim()));if(+o.ch)a.push("قراءة حرة: "+num(o.ch)+" إصحاح")}
+  else if(id==="book"||id==="retreat"){if(id==="book")S.bks.forEach(function(b){var n=lgd(b,k);if(n>0){var b0=lgBefore(b,k);a.push(esc(b.title)+" (صفحة "+num(b0+1)+" – "+num(b0+n)+")")}});
+    S.plans.forEach(function(p){if(o.plans&&o.plans[p.id]&&(p.type==="retreat")===(id==="retreat")){var r=range(p,k);a.push(esc(p.title)+(size(r)?" (صفحة "+num(r[0])+" – "+num(r[1])+")":""))}})}
+  return a.join("، ")}
+var jd="",jo={};
+function viewJournal(){
+  var E={};Object.keys(S.days).sort().reverse().forEach(function(k){var d=S.days[k];ORDER.forEach(function(id){var o=d[id];if(!o)return;var im=o.img||[],w=jrWhat(id,k,o);if(!(o.note&&o.note.trim())&&!im.length&&!w)return;if(jf!=="all"&&jf!==id)return;(E[k]=E[k]||[]).push({k:k,id:id,o:o,w:w})})});
+  var ks=Object.keys(E),h='<h2>📓 مدونتي</h2><div class="seg">'+[["all","الكل"],["bible","📖 الكتاب"],["book","📚 القراءة"],["retreat","🕯️ الخلوة"]].map(function(x){return'<button data-jf="'+x[0]+'" class="'+(jf===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>';
+  if(!ks.length)return h+'<div class="empty">لسه مفيش تدوينات.<br>اللي تقريه أو تكتبيه أو تحطي صورته في تبويب «اليوم» هيتجمع هنا بالتاريخ.</div>';
+  h+='<div class="jgrid">'+ks.map(function(k){var ic=[];E[k].forEach(function(e){var em=ITEMS.filter(function(x){return x[0]===e.id})[0][2];if(ic.indexOf(em)<0)ic.push(em)});
+    return'<button class="jd'+(jd===k?" on":"")+'" data-jd="'+k+'"><b>'+fmt(k,{day:"numeric"})+'</b><span>'+fmt(k,{month:"short"})+'</span><span>'+ic.join("")+'</span></button>'}).join("")+'</div>';
+  if(jd&&E[jd]){h+='<div class="muted" style="margin-bottom:8px">📅 '+fmt(jd,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</div>';
+    E[jd].forEach(function(e){var it=ITEMS.filter(function(x){return x[0]===e.id})[0],key=e.k+"|"+e.id,op=!!jo[key];
+      h+='<div class="card tile wide" style="--c:'+COL[e.id]+'"><button data-je="'+key+'" style="all:unset;display:flex;width:100%;align-items:center;gap:8px;cursor:pointer"><span class="nm" style="flex:1">'+it[2]+" "+it[1]+'</span><span>'+(op?"▲":"▼")+'</span></button>'+(op?(e.w?'<div class="muted" style="margin-top:8px">✍️ '+e.w+'</div>':"")+(e.o.note&&e.o.note.trim()?'<div class="jn">'+esc(e.o.note)+'</div>':"")+((e.o.img||[]).length?'<div class="ph">'+e.o.img.map(function(s,i){return'<img src="'+s+'" data-view="'+e.k+"|"+e.id+"|"+i+'" alt="">'}).join("")+'</div>':""):"")+'</div>'})}
+  return h}
+function openMsg(){var d=S.days[cur]||{},h=new Date().getHours(),m=[];
+  if(!(d.p1&&d.p1.done)&&h<12)m.push("صلّي صلاة باكر 🙏");
+  if(h>=18&&!(d.p2&&d.p2.done))m.push("صلّي الغروب والنوم 🌃");
+  if(!(d.bible&&d.bible.done))m.push("اقري من الكتاب المقدس 📖");
+  if(!(d.book&&d.book.done)&&bkAct(cur).length)m.push("اقري من كتابك الروحي 📚");
+  return m.length?'<div class="ban"><span>'+m.join(" · ")+'</span><button data-om>تمام</button></div>':""}
+function riteToday(){return"";var ev=eventsAt(cur),se=seasonsAt(cur),kh=se.some(function(x){return x[0].indexOf("كيهك")>-1}),sh=[];
+  if(!ev.length&&!kh&&!sh.length)return"";
+  var h='<div class="card"><b>الطقس</b>';
+  if(kh)h+='<details class="rite"><summary>تسبحة كيهك</summary><div>التسبحة الكيهكية بتتقال طول شهر كيهك لحد البرامون، وفيها تركيز على السيدة العذراء، ولذلك بيتسمى الشهر المريمي.'+hyHTML("kiahk")+'</div></details>';
+  sh.forEach(function(x){h+='<details class="rite"><summary>'+esc(x[0])+'</summary><div>'+hyHTML(SEK[x[0]])+'</div></details>'});
+  ev.forEach(function(x){h+='<div class="evr">'+x[1]+" "+esc(x[0])+'</div>'+rite(x)});
+  return h+'</div>'}
+/* ===== محرك الخطط (الكتاب المقدس والكتب): ترحيل تلقائي لو فاتك يوم ===== */
+var BOOKS=[["التكوين",50,0],["الخروج",40,0],["اللاويين",27,0],["العدد",36,0],["التثنية",34,0],["يشوع",24,0],["القضاة",21,0],["راعوث",4,0],["صموئيل الأول",31,0],["صموئيل الثاني",24,0],["الملوك الأول",22,0],["الملوك الثاني",25,0],["أخبار الأيام الأول",29,0],["أخبار الأيام الثاني",36,0],["عزرا",10,0],["نحميا",13,0],["أستير",10,0],["أيوب",42,0],["المزامير",150,0],["الأمثال",31,0],["الجامعة",12,0],["نشيد الأنشاد",8,0],["إشعياء",66,0],["إرميا",52,0],["مراثي إرميا",5,0],["حزقيال",48,0],["دانيال",12,0],["هوشع",14,0],["يوئيل",3,0],["عاموس",9,0],["عوبديا",1,0],["يونان",4,0],["ميخا",7,0],["ناحوم",3,0],["حبقوق",3,0],["صفنيا",3,0],["حجي",2,0],["زكريا",14,0],["ملاخي",4,0],
+["طوبيا",14,1],["يهوديت",16,1],["الحكمة",19,1],["يشوع بن سيراخ",51,1],["باروخ",6,1],["تتمة أستير",1,1],["تتمة دانيال",3,1],["المكابيين الأول",16,1],["المكابيين الثاني",15,1],
+["متى",28,2],["مرقس",16,2],["لوقا",24,2],["يوحنا",21,2],["أعمال الرسل",28,2],["رومية",16,2],["كورنثوس الأولى",16,2],["كورنثوس الثانية",13,2],["غلاطية",6,2],["أفسس",6,2],["فيلبي",4,2],["كولوسي",4,2],["تسالونيكي الأولى",5,2],["تسالونيكي الثانية",3,2],["تيموثاوس الأولى",6,2],["تيموثاوس الثانية",4,2],["تيطس",3,2],["فليمون",1,2],["العبرانيين",13,2],["يعقوب",5,2],["بطرس الأولى",5,2],["بطرس الثانية",3,2],["يوحنا الأولى",5,2],["يوحنا الثانية",1,2],["يوحنا الثالثة",1,2],["يهوذا",1,2],["رؤيا يوحنا",22,2]];
+var BGRP=["العهد القديم","الأسفار القانونية الثانية","العهد الجديد"];
+function bIdx(n){for(var i=0;i<BOOKS.length;i++)if(BOOKS[i][0]===n)return i;return-1}
+function genItems(ids){var o=[];ids.forEach(function(i){var b=BOOKS[i];for(var c=1;c<=b[1];c++)o.push(b[0]+" "+c)});return o}
+function A2N(x){return String(x).replace(/[٠-٩]/g,function(d){return"٠١٢٣٤٥٦٧٨٩".indexOf(d)})}
+function rngLbl(it,a,b){var g=[];for(var i=a-1;i<b&&i<it.length;i++){var m=/^(.*?)\s*([\d٠-٩]+)$/.exec(it[i]);if(!m){g.push({n:it[i],c:null});continue}var c=+A2N(m[2]),l=g[g.length-1];if(l&&l.c!==null&&l.n===m[1]&&l.e===c-1)l.e=c;else g.push({n:m[1],c:c,e:c})}
+  return g.map(function(x){return x.c===null?x.n:x.n+" "+(x.e===x.c?num(x.c):num(x.c)+" – "+num(x.e))}).join("، ")}
+function pf(p){return p.items?"bp":"bk"}
+function pU(p){return p.items?p.items.length:p.pages}
+function pN(p){return p.N||Math.max(1,Math.ceil(pU(p)/(diff(p.start,p.end)+1)))}
+function lgd(p,k){var d=S.days[k],x=d&&d[pf(p)];return x?(+x[p.id]||0):0}
+function lgBefore(p,k){var s=0;for(var d in S.days)if(d>=p.start&&d<k)s+=lgd(p,d);return s}
+function lgAll(p){return lgBefore(p,"9999-12-31")}
+function pDone(p){return!!p.fin||lgAll(p)>=pU(p)}
+function pFinDate(p){var m="";for(var k in S.days)if(k>=p.start&&lgd(p,k)>0&&k>m)m=k;return p.fd||m||p.start}
+function prRange(p,k){var t=ds(new Date()),N=pN(p),U=pU(p),a;if(k<p.start)return null;
+  if(k<=t)a=lgBefore(p,k);else{var lt=lgd(p,t);a=lgBefore(p,t)+(lt>0?lt:N)+N*(diff(t,k)-1)}
+  if(a>=U)return null;var n=(k<=t&&lgd(p,k)>0)?lgd(p,k):N;return[a+1,Math.min(U,a+n)]}
+function pEnd(p){var t=ds(new Date()),N=pN(p),U=pU(p),L=lgAll(p);if(L>=U)return null;var dys=Math.ceil((U-L)/N);
+  if(p.start>t)return addD(p.start,dys-1);return lgd(p,t)>0?addD(t,dys):addD(t,dys-1)}
+function lateInfo(p){var e=pEnd(p);if(!e)return"";var late=e>p.end?diff(p.end,e):0;return"الانتهاء المتوقع "+fmt(e,{day:"numeric",month:"short"})+(late>0?" · اتأجلت "+num(late)+" يوم":"")}
+function bpAct(k){return S.bp.filter(function(p){return p.start<=k&&(lgd(p,k)>0||(!p.fin&&lgAll(p)<pU(p)))})}
+function bkRead(b){return lgAll(b)}
+function bkInfo(b,t){return{r:lgAll(b),eff:pEnd(b),tg:pN(b)}}
+function bkAct(k){return S.bks.filter(function(b){return b.start<=k&&(lgd(b,k)>0||(!b.fin&&lgAll(b)<b.pages))})}
+function planLines(k){var L=[],t=ds(new Date());
+  S.bp.forEach(function(p){if(p.fin&&lgd(p,k)<=0)return;var r=prRange(p,k);if(!r||(k<t&&lgd(p,k)<=0))return;L.push({t:"📖 "+p.title,l:rngLbl(p.items,r[0],r[1]),d:lgd(p,k)>0})});
+  S.bks.forEach(function(b){if(b.fin&&lgd(b,k)<=0)return;var r=prRange(b,k);if(!r||(k<t&&lgd(b,k)<=0))return;L.push({t:"📚 "+b.title,l:"صفحة "+num(r[0])+" – "+num(r[1]),d:lgd(b,k)>0})});
+  active(k).forEach(function(p){if(p.type!=="retreat")return;var r=range(p,k);if(size(r)>0)L.push({t:"🕯️ "+p.title,l:"صفحة "+num(r[0])+" – "+num(r[1]),d:!!pc(S.days[k],p.id)})});
+  return L}
+function bpHTML(){var L=bpAct(cur);if(!L.length)return'<div class="muted" style="margin-top:8px">مفيش خطة قراءة شغّالة. أضيفي خطة من تبويب «القراءة».</div>';
+  return L.map(function(p){var r=prRange(p,cur),n=lgd(p,cur);
+    return'<div class="plan" style="display:block"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-bpc="'+p.id+'"'+(n>0?" checked":"")+'><span><span class="tag">خطة</span> '+esc(p.title)+" — "+(r?esc(rngLbl(p.items,r[0],r[1]))+" ("+num(r[1]-r[0]+1)+" إصحاح)":"خلصت")+'</span></label>'+(n>0?'<label class="row">قرأتي <input type="number" min="0" inputmode="numeric" data-bpn="'+p.id+'" value="'+n+'"> إصحاح</label>':"")+'<button class="sm red" data-delbp="'+p.id+'" style="margin-top:6px">حذف الخطة</button></div>'}).join("")}
+function bkHTML(){var d=S.days[cur]||{},L=bkAct(cur);if(!L.length)return'<div class="muted">مفيش كتب شغّالة. أضيفي كتاب من تبويب «القراءة» (لحد ٣ مع بعض).</div>';
+  return L.map(function(b){var i=bkInfo(b,cur),r=prRange(b,cur),v=lgd(b,cur);return'<div class="plan" style="display:block"><b>'+esc(b.title)+'</b><div class="muted">قرأتي '+num(i.r)+" من "+num(b.pages)+(r?" · المقرر النهارده: صفحة "+num(r[0])+" – "+num(r[1]):"")+(i.eff?" · "+lateInfo(b):"")+'</div><label class="row">قرأتي النهارده كام صفحة؟ <input type="number" min="0" inputmode="numeric" data-bk="'+b.id+'" value="'+(v||"")+'">'+(r?'<button class="sm" data-bkfull="'+b.id+'">✓ المقرر</button>':"")+'</label><button class="sm red" data-delb="'+b.id+'" style="margin-top:6px">حذف الكتاب</button></div>'}).join("")}
+function topSeg(){return'<div class="seg">'+[["bible","📖 الكتاب المقدس"],["book","📚 كتب روحية"],["retreat","🕯️ الخلوة"]].map(function(x){return'<button data-bs="'+x[0]+'" class="'+(bsec===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>'}
+function finBox(title,list){if(!list.length)return"";return'<h2>✅ '+title+' <span class="muted">('+num(list.length)+')</span></h2>'+list.join("")}
+function viewBP(){
+  var h='<form id="bf" class="card"><b>➕ خطة قراءة جديدة</b><select data-pre style="margin:8px 0"><option value="">اختاري مجموعة جاهزة...</option><option value="all">الكتاب المقدس كله</option><option value="ot">العهد القديم</option><option value="deu">الأسفار القانونية الثانية</option><option value="nt">العهد الجديد</option><option value="gos">الأناجيل الأربعة</option><option value="pen">أسفار موسى الخمسة</option><option value="ps">المزامير</option><option value="none">مسح الاختيار</option></select>';
+  BGRP.forEach(function(g,gi){h+='<details><summary class="gsum">'+g+'</summary><div class="ck">'+BOOKS.map(function(b,i){return b[2]===gi?'<label><input type="checkbox" name="bk" value="'+i+'"> '+b[0]+' <span class="muted">('+num(b[1])+')</span></label>':""}).join("")+'</div></details>'});
+  h+='<div id="bpinfo" class="muted" style="margin:8px 0">لسه ماخترتيش أسفار</div><input name="title" placeholder="اسم الخطة (لو سبتيه فاضي بيتكتب تلقائي)"><textarea name="extra" placeholder="قراءات مخصصة تضيفيها بعد الأسفار، كل قراءة في سطر (مثلاً: يوحنا ٣)" style="margin-top:8px;min-height:50px"></textarea><label class="muted" style="display:block;margin-top:8px">تبدأي من<input name="start" type="date" required value="'+ds(new Date())+'"></label>'
+  +'<div class="grid" style="margin-top:8px"><label class="muted">بالمدة: إلى تاريخ<input name="end" type="date"></label><label class="muted">أو: إصحاحات في اليوم<input name="ppd" type="number" min="1" inputmode="numeric"></label></div><div class="note">اكتبي تاريخ النهاية وأنا أقسّم الإصحاحات على الأيام، أو اكتبي عدد الإصحاحات اللي هتقريها يوميًا وأنا أحسب تاريخ النهاية. لو فاتك يوم ومعلّمتيش القراءة، الخطة بتتأجل تلقائيًا في التقويم.</div><div class="note">الأسفار القانونية الثانية: طوبيا، يهوديت، الحكمة، يشوع بن سيراخ، باروخ، والمكابيين الأول والثاني، وتتمة أستير ودانيال. تقسيم الإصحاحات ممكن يختلف شوية من طبعة لطبعة.</div><button class="pri" type="submit">أضيفي الخطة للتقويم</button></form>';
+  var t=ds(new Date()),act=S.bp.filter(function(x){return!pDone(x)}),dn=S.bp.filter(pDone).sort(function(a,b){return pFinDate(a)<pFinDate(b)?1:-1});
+  h+='<h2>خططي الشغّالة</h2>'+(act.length?"":'<div class="empty">لسه مفيش خطة. اختاري أسفار من فوق.</div>');
+  act.forEach(function(x){var L=lgAll(x),U=pU(x),tr=prRange(x,t);h+='<div class="card"><div class="top"><div class="nm">📖 '+esc(x.title)+'<div class="muted">قرأتي '+num(L)+' من '+num(U)+' إصحاح · '+num(pN(x))+' في اليوم</div></div><button class="sm" data-finbp="'+x.id+'">خلّصتها</button><button class="sm red" data-delbp="'+x.id+'">حذف</button></div><div class="pb"><div style="width:'+Math.min(100,L/U*100)+'%"></div></div>'+(tr&&x.start<=t?'<div class="muted" style="margin-top:6px">النهارده: '+esc(rngLbl(x.items,tr[0],tr[1]))+'</div>':"")+'<div class="muted">'+lateInfo(x)+'</div><label class="row">إصحاحات في اليوم <input type="number" min="1" inputmode="numeric" data-bpppd="'+x.id+'" value="'+pN(x)+'"></label></div>'});
+  h+=finBox("خطط الكتاب المقدس اللي خلصت",dn.map(function(x){return'<div class="card fin"><div class="top"><div class="nm">📖 '+esc(x.title)+' ✅<div class="muted">'+num(pU(x))+' إصحاح · من '+fmt(x.start,{day:"numeric",month:"short"})+' إلى '+fmt(pFinDate(x),{day:"numeric",month:"short",year:"numeric"})+'</div></div>'+(x.fin?'<button class="sm" data-finbp="'+x.id+'">رجّعيها</button>':"")+'<button class="sm red" data-delbp="'+x.id+'">حذف</button></div></div>'}));
+  return h}
+function viewBkTab(){
+  var h='<form id="pf" class="card"><b>➕ كتاب روحي جديد</b><input type="hidden" name="type" value="book"><input name="title" placeholder="اسم الكتاب" required style="margin-top:8px"><div class="grid" style="margin-top:8px"><label class="muted">عدد الصفحات<input name="pages" type="number" min="1" inputmode="numeric" required></label><label class="muted">تبدأي من<input name="start" type="date" required value="'+ds(new Date())+'"></label></div>'
+  +'<div class="grid" style="margin-top:8px"><label class="muted">بالمدة: إلى تاريخ<input name="end" type="date"></label><label class="muted">أو: صفحات في اليوم<input name="ppd" type="number" min="1" inputmode="numeric"></label></div><div class="note">اكتبي تاريخ النهاية وأنا أقسّم الصفحات، أو اكتبي عدد الصفحات اليومية وأنا أحسب تاريخ النهاية. لو مقريتيش يوم، القراءة بتتأجل تلقائيًا. (لحد ٣ كتب مع بعض)</div><button class="pri" type="submit">أضيفي الكتاب</button></form>';
+  var act=S.bks.filter(function(b){return!pDone(b)}),dn=S.bks.filter(pDone).sort(function(a,b){return pFinDate(a)<pFinDate(b)?1:-1}),t=ds(new Date());
+  h+='<h2>كتبي الشغّالة</h2>'+(act.length?"":'<div class="empty">مفيش كتب شغّالة دلوقتي.</div>');
+  act.forEach(function(b){var i=bkInfo(b,t),tr=prRange(b,t);h+='<div class="card"><div class="top"><div class="nm">📘 '+esc(b.title)+'<div class="muted">قرأتي '+num(i.r)+' من '+num(b.pages)+' صفحة · '+num(i.tg)+' في اليوم</div></div><button class="sm" data-finb="'+b.id+'">خلّصته</button><button class="sm red" data-delb="'+b.id+'">حذف</button></div><div class="pb"><div style="width:'+Math.min(100,i.r/b.pages*100)+'%"></div></div>'+(tr&&b.start<=t?'<div class="muted" style="margin-top:6px">النهارده: صفحة '+num(tr[0])+' – '+num(tr[1])+'</div>':"")+'<div class="muted">'+lateInfo(b)+'</div><label class="row">صفحات في اليوم <input type="number" min="1" inputmode="numeric" data-bkppd="'+b.id+'" value="'+i.tg+'"></label></div>'});
+  h+=finBox("الكتب اللي خلصت",dn.map(function(b){return'<div class="card fin"><div class="top"><div class="nm">📘 '+esc(b.title)+' ✅<div class="muted">'+num(b.pages)+' صفحة · من '+fmt(b.start,{day:"numeric",month:"short"})+' إلى '+fmt(pFinDate(b),{day:"numeric",month:"short",year:"numeric"})+'</div></div>'+(b.fin?'<button class="sm" data-finb="'+b.id+'">رجّعيه للقراءة</button>':"")+'<button class="sm red" data-delb="'+b.id+'">حذف</button></div></div>'}));
+  return h}
+function viewRetreat(){
+  var h='<form id="pf" class="card"><b>➕ قراءات خلوة جديدة</b><input type="hidden" name="type" value="retreat"><input name="title" placeholder="اسم القراءات" required style="margin-top:8px"><div class="grid" style="margin-top:8px"><label class="muted">عدد الصفحات<input name="pages" type="number" min="1" inputmode="numeric" required></label><label class="muted">من تاريخ<input name="start" type="date" required value="'+ds(new Date())+'"></label></div><label class="muted" style="display:block;margin-top:8px">إلى تاريخ<input name="end" type="date" required></label><button class="pri" type="submit">قسّم على الأيام</button></form>';
+  var L=S.plans.slice().sort(function(a,b){return a.start<b.start?1:-1}),act=[],dn=[];
+  L.forEach(function(x){var rd=planRead(x),done=x.done||rd>=x.pages,n=diff(x.start,x.end)+1,c='<div class="card'+(done?" fin":"")+'"><div class="top"><div class="nm">'+(x.type==="retreat"?'<span class="tag">خلوة</span> ':"📘 ")+esc(x.title)+(done?" ✅":"")+'</div><button class="sm red" data-delp="'+x.id+'">حذف</button></div><div class="muted">'+fmt(x.start,{day:"numeric",month:"short"})+" ← "+fmt(x.end,{day:"numeric",month:"short"})+" · "+num(n)+" يوم · حوالي "+num(Math.ceil(x.pages/n))+' صفحة يوميًا</div><div class="pb"><div style="width:'+Math.min(100,rd/x.pages*100)+'%"></div></div><div class="row" style="justify-content:space-between"><span>قرأتي '+num(rd)+" من "+num(x.pages)+'</span><button class="sm" data-fin="'+x.id+'">'+(x.done?"إلغاء الإنهاء":"خلّصته")+'</button></div></div>';(done?dn:act).push(c)});
+  h+='<h2>قراءات الخلوة</h2>'+(act.join("")||'<div class="empty">لسه مفيش قراءات خلوة.</div>')+finBox("قراءات خلصت",dn);
+  return h}
+function viewBooks(){return topSeg()+(bsec==="bible"?viewBP():bsec==="book"?viewBkTab():viewRetreat())}
+function sumKeys(keys){var c={},tot=0,ch=0,pg=0;ITEMS.forEach(function(i){c[i[0]]=0});
+  keys.forEach(function(k){var d=S.days[k]||{};ITEMS.forEach(function(i){if(d[i[0]]&&d[i[0]].done){c[i[0]]++;if(!i[3])tot++}});var x=dayInfo(k);ch+=x.ch;pg+=x.pg});
+  return{c:c,tot:tot,ch:ch,pg:pg,n:keys.length}}
+function bars(v,l,mx,unit){var n=v.length,w=320/n,s='<svg viewBox="0 0 320 150" class="ch">';
+  v.forEach(function(x,i){var hh=mx?x/mx*105:0,xi=n-1-i;s+='<rect x="'+(xi*w+w*.15)+'" y="'+(120-hh)+'" width="'+w*.7+'" height="'+hh+'" rx="2" style="fill:var(--accent)"/>';
+    if(x>0&&n<=12)s+='<text x="'+(xi*w+w/2)+'" y="'+(114-hh)+'" text-anchor="middle" font-size="9" style="fill:var(--muted)">'+Math.round(x)+(unit||"")+'</text>';
+    if(n<=12||i%5===0||i===n-1)s+='<text x="'+(xi*w+w/2)+'" y="138" text-anchor="middle" font-size="9" style="fill:var(--muted)">'+l[i]+'</text>'});
+  return s+'</svg>'}
+function viewReport(){
+  var today=ds(new Date()),keys=[],label="",chart="",t=new Date();
+  if(rmode==="week"){var sun=addD(today,-pr(today).getDay()+roff*7);for(var i=0;i<7;i++)keys.push(addD(sun,i));label=fmt(keys[0],{day:"numeric",month:"short"})+" – "+fmt(keys[6],{day:"numeric",month:"short"});
+    chart=bars(keys.map(function(k){return k<=today?dayInfo(k).c:0}),keys.map(function(k){return fmt(k,{weekday:"short"})}),REQ);keys=keys.filter(function(k){return k<=today})}
+  else if(rmode==="month"){var m=new Date(t.getFullYear(),t.getMonth()+roff,1),y=m.getFullYear(),mo=m.getMonth(),nd=new Date(y,mo+1,0).getDate();
+    for(var j=1;j<=nd;j++)keys.push(ds(new Date(y,mo,j)));label=m.toLocaleDateString("ar-EG",{month:"long",year:"numeric"});
+    chart=bars(keys.map(function(k){return dayInfo(k).c}),keys.map(function(k,i){return i+1}),REQ);keys=keys.filter(function(k){return k<=today})}
+  else{var yr=t.getFullYear()+roff,vals=[],lab=[];label=String(yr);
+    for(var q=0;q<12;q++){var nd2=new Date(yr,q+1,0).getDate(),tt=0,cn=0;for(var z=1;z<=nd2;z++){var kk=ds(new Date(yr,q,z));if(kk<=today){cn++;tt+=dayInfo(kk).c;keys.push(kk)}}vals.push(cn?tt/(cn*REQ)*100:0);lab.push(q+1)}
+    chart=bars(vals,lab,100,"%")}
+  var s=sumKeys(keys),pct=s.n?Math.round(s.tot/(s.n*REQ)*100):0;
+  var h='<div class="seg">'+[["week","أسبوع"],["month","شهر"],["year","سنة"]].map(function(x){return'<button data-m="'+x[0]+'" class="'+(rmode===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div>'
+  +'<div class="nav"><button data-r="-1">→</button><b>'+label+(rmode==="week"?'<div class="muted">الأسبوع من الأحد للسبت</div>':"")+'</b><button data-r="1"'+(roff>=0?" disabled":"")+'>←</button></div>'
+  +'<div class="card"><div class="muted">'+(rmode==="year"?"نسبة الالتزام الشهرية %":"عدد الأنشطة المنجزة يوميًا (من "+REQ+")")+'</div>'+chart+'</div>'
+  +'<div class="card"><div class="stat"><b>نسبة الالتزام</b><b>'+pct+'%</b></div>';
+  ITEMS.forEach(function(it){h+='<div class="stat"><span>'+it[2]+" "+it[1]+'</span><span>'+s.c[it[0]]+(it[3]?" مرة":" / "+s.n)+'</span></div>'});
+  h+='<div class="stat"><span>أصحاحات اتقرت</span><span>'+s.ch+'</span></div><div class="stat"><span>صفحات كتب اتقرت</span><span>'+s.pg+'</span></div></div>';
+  return h}
+function render(){render0();if(tab==="today"&&cur!==ds(new Date())){var a=document.getElementById("app");[].forEach.call(a.querySelectorAll("input,textarea,select,button.chk,button[data-rm],button[data-bkfull],button[data-delbp],button[data-delb]"),function(e){e.disabled=true});[].forEach.call(a.querySelectorAll("label.addph"),function(l){l.style.opacity=.5;l.style.pointerEvents="none"})}}
+function render0(){
+  document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab)});
+  document.getElementById("app").innerHTML=tab==="today"?viewToday():tab==="cal"?viewCal():tab==="jr"?viewJournal():tab==="books"?viewBooks():tab==="set"?viewSet():viewReport();applyTheme();drawRem()}
+
+/* ===== تصدير للتقويم (ICS) ===== */
+function dl(name,mime,text){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}
+function makeICS(){
+  var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//spiritual-tracker//AR//","CALSCALE:GREGORIAN","X-WR-CALNAME:المواسم والأعياد"],y0=new Date().getFullYear();
+  var e2=function(s){return String(s).replace(/[\\;,]/g,"\\$&").replace(/\n/g,"\\n")},dt=function(k){return k.replace(/-/g,"")};
+  var ve=function(uid,s,e,name,al,wk){L.push("BEGIN:VEVENT","UID:"+uid+"@spiritual","DTSTAMP:20260101T000000Z","DTSTART;VALUE=DATE:"+dt(s),"DTEND;VALUE=DATE:"+dt(e),"SUMMARY:"+e2(name));
+    if(al)L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e2(name),"TRIGGER:-PT15H","END:VALARM");
+    if(wk)L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e2("بعد أسبوع: "+name),"TRIGGER:-P6DT15H","END:VALARM");L.push("END:VEVENT")};
+  for(var k=y0+"-01-01";k<=(y0+2)+"-12-31";k=addD(k,1)){
+    eventsAt(k).forEach(function(x,i){ve("e"+k+"-"+i,k,addD(k,1),ic(x[1])+" "+x[0],1,x[3])});
+    var prev=seasonsAt(addD(k,-1)).map(function(s){return s[0]});
+    seasonsAt(k).forEach(function(s){if(prev.indexOf(s[0])<0){var e=k;while(seasonsAt(addD(e,1)).some(function(z){return z[0]===s[0]}))e=addD(e,1);ve("s"+k+"-"+s[0].length,k,addD(e,1),"بداية "+s[1]+" "+s[0],1)}})}
+  S.events.forEach(function(e){L.push("BEGIN:VEVENT","UID:my"+e.id+"@spiritual","DTSTAMP:20260101T000000Z");
+    if(e.time){var t=e.time.replace(":","")+"00",p=e.time.split(":"),en=pad(Math.min(23,+p[0]+1))+p[1]+"00";L.push("DTSTART:"+dt(e.date)+"T"+t,"DTEND:"+dt(e.date)+"T"+en)}
+    else L.push("DTSTART;VALUE=DATE:"+dt(e.date),"DTEND;VALUE=DATE:"+dt(addD(e.date,1)));
+    L.push("SUMMARY:"+e2(e.title));
+    if(e.rep&&e.rep!=="none")L.push("RRULE:FREQ="+e.rep.toUpperCase());
+    if(e.time)L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e2(e.title),"TRIGGER:-PT"+(+e.lead||0)+"M","END:VALARM");
+    L.push("END:VEVENT")});
+  L.push("END:VCALENDAR");return L.join("\r\n")}
+
+/* ===== الأحداث ===== */
+document.addEventListener("click",function(e){if(cur!==ds(new Date())&&e.target.closest("button[data-t],button[data-bkfull],button[data-rm],button[data-delbp],button[data-delb]"))e.stopImmediatePropagation()},true);
+document.addEventListener("change",function(e){if(tab==="today"&&cur!==ds(new Date()))e.stopImmediatePropagation()},true);
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button,img");if(!t)return;var D=t.dataset;
+  if(D.tab){tab=D.tab;render();window.scrollTo(0,0);return}
+  if(D.d){var n0=addD(cur,+D.d),t0=ds(new Date());cur=n0>t0?t0:n0;sel=cur;render();return}
+  if(D.today!==undefined){cur=ds(new Date());sel=cur;render();return}
+  if(D.go){var t1=ds(new Date());cur=D.go>t1?t1:D.go;sel=cur;tab="today";render();window.scrollTo(0,0);return}
+  if(D.t){var was=S.days[cur]&&S.days[cur][D.t]&&S.days[cur][D.t].done;upd(D.t,function(o){o.done=!o.done});render();return}
+  if(D.rm){var p=D.rm.split(":");twice(t,"rm"+D.rm,function(){upd(p[0],function(o){o.img.splice(+p[1],1)});render()});return}
+  if(D.delp){twice(t,"p"+D.delp,function(){S.plans=S.plans.filter(function(x){return x.id!==D.delp});save();render()});return}
+  if(D.fin){S.plans.forEach(function(x){if(x.id===D.fin)x.done=!x.done});save();render();return}
+  if(D.m){rmode=D.m;roff=0;render();return}
+  if(D.r&&!t.disabled){roff+=+D.r;render();return}
+  if(D.co){coff+=+D.co;render();return}
+  if(D.jf){jf=D.jf;render();return}
+  if(D.view){var q=D.view.split("|"),im=S.days[q[0]][q[1]].img[+q[2]],v=document.getElementById("viewer");v.innerHTML='<img src="'+im+'" alt="">';v.className="show";return}
+  if(D.day){sel=D.day;render();return}
+  if(D.dele){S.events=S.events.filter(function(x){return String(x.id)!==D.dele});save();render();return}
+  if(D.rmbg!==undefined){delete S.set.bg;save();render();return}
+  if(D.dels){S.seasons=S.seasons.filter(function(x){return x.id!==D.dels});seC={};save();render();return}
+  if(D.ics!==undefined){dl("المواسم-والأعياد.ics","text/calendar",makeICS());return}
+  if(D.bk!==undefined){dl("spiritual-backup-"+ds(new Date())+".json","application/json",JSON.stringify(S));return}
+  if(D.rstcol!==undefined){delete S.set.col;delete S.set.acc;delete S.set.bgc;delete S.set.cardc;save();render();return}
+  if(D.inst!==undefined&&DI){DI.prompt();return}
+  if(D.notif!==undefined){if(!window.Notification){toast("المتصفح ده مش بيدعم التنبيهات. على الآيفون/الآيباد لازم تضيفي التطبيق للشاشة الرئيسية الأول.");return}
+    Notification.requestPermission().then(function(p){S.set.notif=p==="granted"?1:0;save();render();if(p==="granted")notify("تمام ✅","التنبيهات اشتغلت","t0")})}});
+document.addEventListener("change",function(e){var t=e.target,D=t.dataset;
+  if(D.ch!==undefined){upd("bible",function(o){o.ch=+t.value||0;if(o.ch>0)o.done=true});render()}
+  else if(D.note!==undefined){upd(D.c,function(o){o.note=t.value})}
+  else if(D.pl){upd(D.c,function(o){o.plans=o.plans||{};if(t.checked){o.plans[D.pl]=1;o.done=true}else delete o.plans[D.pl]});render()}
+  else if(D.f){var id=D.f,fs=Array.prototype.slice.call(t.files),left=fs.length;fs.forEach(function(f){resize(f,function(u){upd(id,function(o){(o.img=o.img||[]).push(u)});if(--left===0)render()})})}
+  else if(D.th){S.set.theme=t.value;save();render()}
+  else if(D.col){S.set.col=S.set.col||{};S.set.col[D.col]=t.value;save();render()}
+  else if(D.bgc!==undefined){S.set.bgc=t.value;save();render()}
+  else if(D.cardc!==undefined){S.set.cardc=t.value;save();render()}
+  else if(D.acc!==undefined){S.set.acc=t.value;save();render()}
+  else if(D.tp1!==undefined){S.set.tp1=t.value;save()}
+  else if(D.tp2!==undefined){S.set.tp2=t.value;save()}
+  else if(D.tb!==undefined){S.set.tb=t.value;save()}
+  else if(D.tk!==undefined){S.set.tk=t.value;save()}
+  else if(D.bg!==undefined&&t.files[0])resize(t.files[0],function(u){S.set.bg=u;save();render()})
+  else if(D.imp!==undefined&&t.files[0]){var fr=new FileReader();fr.onload=function(){try{var o=JSON.parse(fr.result);if(!o||!o.days)throw 0;if(confirm("ده هيستبدل كل البيانات الحالية على الجهاز ده. متأكدة؟")){localStorage.setItem(KEY,JSON.stringify(o));location.reload()}}catch(x){toast("الملف ده مش نسخة احتياطية صحيحة")}};fr.readAsText(t.files[0])}});
+document.addEventListener("submit",function(e){var f=e.target,v=function(n){return f.elements[n].value};
+  if(f.id==="pf"){e.preventDefault();var ty=v("type"),st=v("start"),en=v("end"),pg=+v("pages"),pd=f.elements.ppd?+f.elements.ppd.value:0;
+    if(ty==="book"){if(S.bks.filter(function(b){return!pDone(b)}).length>=3){toast("لحد ٣ كتب مع بعض. خلّصي كتاب أو احذفيه الأول");return}
+      var N;if(pd>0){N=pd;en=addD(st,Math.ceil(pg/N)-1)}else{if(!en||en<st){toast("اكتبي تاريخ النهاية أو عدد الصفحات في اليوم");return}N=Math.ceil(pg/(diff(st,en)+1))}
+      S.bks.push({id:"b"+Date.now(),title:v("title").trim(),pages:pg,start:st,end:en,N:N});save();render();return}
+    if(!en||en<st){toast("تاريخ النهاية لازم يكون بعد البداية");return}
+    S.plans.push({id:"p"+Date.now(),type:"retreat",title:v("title").trim(),pages:pg,start:st,end:en});save();render()}
+  else if(f.id==="sf"){e.preventDefault();S.seasons.push({id:"s"+Date.now(),name:v("name").trim(),start:v("start"),end:v("end"),rec:f.elements.rec.checked?1:0,color:v("color"),emoji:v("emoji")});seC={};save();render()}
+  else if(f.id==="ef"){e.preventDefault();S.events.push({id:Date.now(),title:v("title").trim(),date:sel,time:v("time"),lead:+v("lead"),rep:v("rep"),color:v("color")});save();render();toast("اتضاف الموعد ✅")}});
+function askNotif(){if(!window.Notification||Notification.permission!=="default")return;Notification.requestPermission().then(function(p){S.set.notif=p==="granted"?1:0;save();if(p==="granted")notify("تمام ✅","التنبيهات اشتغلت","t0");if(tab==="set")render()})}
+function isInst(){return(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone}
+if(window.Notification&&Notification.permission==="granted"&&S.set.notif===undefined)S.set.notif=1;
+window.addEventListener("appinstalled",function(){S.set.pend=1;save()});
+document.addEventListener("click",function(){if(window.Notification&&Notification.permission==="default"&&!S.set.asked&&(isInst()||S.set.pend)){S.set.asked=1;S.set.pend=0;save();askNotif()}});
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();DI=e;if(tab==="set")render()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)checkRem()});
+document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;var D=t.dataset;
+  if(D.om!==undefined){window.OM=1;render()}
+});
+document.addEventListener("click",function(e){var b=e.target.closest("button");
+  if(b){if(b.dataset.delb){twice(b,"b"+b.dataset.delb,function(){S.bks=S.bks.filter(function(x){return x.id!==b.dataset.delb});save();render()})}return}
+  if(e.target.closest("input,label,a,select,textarea"))return;var x=e.target.closest("[data-x]");if(x){var id=x.dataset.x;XP=XP===id?"":id;render()}});
+document.addEventListener("change",function(e){var t=e.target,D=t.dataset;
+  if(D.bk){var dd=S.days[cur]||(S.days[cur]={}),bk=dd.bk||(dd.bk={}),any=false;bk[D.bk]=+t.value||0;for(var q in bk)if(bk[q]>0)any=true;if(any)(dd.book||(dd.book={})).done=true;save();render()}
+  else if(D.bkend){S.bks.forEach(function(b){if(b.id===D.bkend&&t.value)b.end=t.value});save();render()}
+  });
+/* ===== أحداث الخطط الجديدة ===== */
+function bfIds(f){return Array.prototype.map.call(f.querySelectorAll("input[name=bk]:checked"),function(x){return+x.value})}
+function bfInfo(f){var ids=bfIds(f),ex=f.elements.extra.value.split("\n").filter(function(x){return x.trim()}).length,n=ex;ids.forEach(function(i){n+=BOOKS[i][1]});var el=document.getElementById("bpinfo");if(el)el.textContent=(ids.length||ex)?"اخترتي "+num(ids.length)+" سفر · الإجمالي "+num(n)+" إصحاح":"لسه ماخترتيش أسفار"}
+function bfPre(f,v){var g=[bIdx("متى"),bIdx("مرقس"),bIdx("لوقا"),bIdx("يوحنا")];Array.prototype.forEach.call(f.querySelectorAll("input[name=bk]"),function(c){var i=+c.value,b=BOOKS[i],on=v==="all"||(v==="ot"&&b[2]===0)||(v==="deu"&&b[2]===1)||(v==="nt"&&b[2]===2)||(v==="gos"&&g.indexOf(i)>-1)||(v==="pen"&&i<5)||(v==="ps"&&b[0]==="المزامير");c.checked=!!on});bfInfo(f)}
+function dayObj(){return S.days[cur]||(S.days[cur]={})}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var D=b.dataset,t=ds(new Date()),x;
+  if(D.je){jo[D.je]=!jo[D.je];render()}
+  else if(D.jd){jd=jd===D.jd?"":D.jd;render()}
+  else if(D.bs){bsec=D.bs;render();window.scrollTo(0,0)}
+  else if(D.bkfull){x=S.bks.filter(function(y){return y.id===D.bkfull})[0];var r=x&&prRange(x,cur);if(r){var dd=dayObj();(dd.bk=dd.bk||{})[x.id]=r[1]-r[0]+1;(dd.book=dd.book||{}).done=true;save();render()}}
+  else if(D.finb||D.finbp){var L=D.finb?S.bks:S.bp,id=D.finb||D.finbp;x=L.filter(function(y){return y.id===id})[0];if(x){if(x.fin){delete x.fin;delete x.fd}else{x.fin=1;x.fd=t}save();render()}}
+  else if(D.delbp){twice(b,"bp"+D.delbp,function(){S.bp=S.bp.filter(function(y){return y.id!==D.delbp});save();render()})}});
+document.addEventListener("change",function(e){var t=e.target,D=t.dataset,f=t.form,p,dd,m;
+  if(D.bpc){p=S.bp.filter(function(y){return y.id===D.bpc})[0];dd=dayObj();m=dd.bp||(dd.bp={});if(t.checked){var r=prRange(p,cur);if(r){m[p.id]=r[1]-r[0]+1;(dd.bible=dd.bible||{}).done=true}}else delete m[p.id];save();render()}
+  else if(D.bpn){p=S.bp.filter(function(y){return y.id===D.bpn})[0];dd=dayObj();m=dd.bp||(dd.bp={});var n=Math.max(0,Math.min(+t.value||0,pU(p)-lgBefore(p,cur)));if(n>0){m[p.id]=n;(dd.bible=dd.bible||{}).done=true}else delete m[p.id];save();render()}
+  else if(D.ref!==undefined){upd("bible",function(o){o.ref=t.value})}
+  else if(D.bkppd){S.bks.forEach(function(y){if(y.id===D.bkppd)y.N=Math.max(1,+t.value||1)});save();render()}
+  else if(D.bpppd){S.bp.forEach(function(y){if(y.id===D.bpppd)y.N=Math.max(1,+t.value||1)});save();render()}
+  else if(D.pre!==undefined&&f&&f.id==="bf"){bfPre(f,t.value);t.value=""}
+  else if(f&&f.id==="bf")bfInfo(f)});
+document.addEventListener("submit",function(e){var f=e.target;if(f.id!=="bf")return;e.preventDefault();
+  var ids=bfIds(f),ex=f.elements.extra.value.split("\n").map(function(x){return x.trim()}).filter(Boolean),items=genItems(ids).concat(ex);
+  if(!items.length){toast("اختاري سفر أو اكتبي قراءة");return}
+  var st=f.elements.start.value,en=f.elements.end.value,pd=+f.elements.ppd.value,N;
+  if(pd>0){N=pd;en=addD(st,Math.ceil(items.length/N)-1)}else{if(!en||en<st){toast("اكتبي تاريخ النهاية أو عدد الإصحاحات في اليوم");return}N=Math.max(1,Math.ceil(items.length/(diff(st,en)+1)))}
+  var ti=f.elements.title.value.trim()||(ids.slice(0,3).map(function(i){return BOOKS[i][0]}).join(" + ")+(ids.length>3?" ...":""))||"قراءات مخصصة";
+  S.bp.push({id:"q"+Date.now(),title:ti,items:items,start:st,end:en,N:N});save();render();window.scrollTo(0,0);toast("اتضافت الخطة للتقويم ✅")});
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});
+document.addEventListener("click",function(e){var t=e.target.closest("[data-vs],[data-fa]"),sh=document.getElementById("sheet");
+  if(t){var h="";if(t.dataset.vs!==undefined){var v=VERSES[+t.dataset.vs];h='<h3>'+esc(v.ref)+'</h3><div class="muted">النص بترجمة سميث فاندايك</div><div style="margin-top:8px">'+v.v.map(function(x){var on=x[0]>=v.hl[0]&&x[0]<=v.hl[1];return'<span class="vn">'+num(x[0])+'</span><span'+(on?' class="hl"':'')+'>'+esc(x[1])+'</span> '}).join("")+'</div>'}
+    else{var f=FATHERS[+t.dataset.fa];h='<h3>'+esc(f.who)+'</h3><div class="muted">'+esc(f.src)+'</div><div style="margin-top:8px">'+f.p.split("\n").map(function(x){return'<p>'+esc(x)+'</p>'}).join("")+'</div>'+(f.url?'<div class="note">المصدر: '+esc(f.url.replace(/^https?:\/\/(www\.)?/,"").split("/")[0])+'</div>':"")}
+    sh.innerHTML='<div>'+h+'<button class="pri" data-closesheet>إغلاق</button></div>';sh.className="sheet show";return}
+  if(e.target.id==="sheet"||e.target.closest("[data-closesheet]")){sh.className="sheet";sh.innerHTML=""}});
+document.getElementById("viewer").addEventListener("click",function(){this.className="";this.innerHTML=""});
+checkRem.last=ds(new Date());
+render();checkRem();setInterval(checkRem,60000);
+</script>
+</body>
+</html>
