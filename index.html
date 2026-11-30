@@ -109,7 +109,8 @@ h2{font-size:1.1rem;margin:16px 0 8px}
 #viewer{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:20;padding:10px}
 #viewer.show{display:flex}
 #viewer img{max-width:100%;max-height:100%;border-radius:10px}
-.sec .card{border-inline-start:6px solid var(--c)}.sec .pri{background:var(--c)}.sec .pb>div{background:var(--c)}.tile .plan{border-inline-start:4px solid var(--c)}.tg{margin-top:10px;font-weight:600}.tg input{width:auto}.gx{all:unset;display:flex;width:100%;align-items:center;gap:8px;cursor:pointer;padding:8px 0}.chips{display:flex;flex-wrap:wrap;gap:6px}.cp{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.88rem}.cp.on{background:var(--c);color:#fff;border-color:var(--c)}.seg.w{flex-wrap:wrap}.seg.w button{flex:1 1 30%}.q{padding:8px 10px}.q div:nth-child(2){margin:2px 0;font-size:.95rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.q .muted{font-size:.78rem}.ban{padding:5px 10px;margin-bottom:5px;font-size:.88rem}.msg{margin:-4px 0 6px;font-size:.82rem}.bar{margin-bottom:8px;height:8px}.nav{margin-bottom:6px}main{padding-top:8px}.tiles{gap:6px;margin-bottom:6px}.tile.sq{padding:6px 2px}.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}.dgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.dgrid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.dgrid.g4 .dbx{font-size:.78rem}.dbx{margin:0;padding:6px 4px;text-align:center;font-size:.85rem;font-weight:600;background:var(--soft)}.dbx small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style>
+.sec .card{border-inline-start:6px solid var(--c)}.sec .pri{background:var(--c)}.sec .pb>div{background:var(--c)}.tile .plan{border-inline-start:4px solid var(--c)}.tg{margin-top:10px;font-weight:600}.tg input{width:auto}.gx{all:unset;display:flex;width:100%;align-items:center;gap:8px;cursor:pointer;padding:8px 0}.chips{display:flex;flex-wrap:wrap;gap:6px}.cp{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.88rem}.cp.on{background:var(--c);color:#fff;border-color:var(--c)}.seg.w{flex-wrap:wrap}.seg.w button{flex:1 1 30%}.q{padding:8px 10px}.q div:nth-child(2){margin:2px 0;font-size:.95rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.q .muted{font-size:.78rem}.ban{padding:5px 10px;margin-bottom:5px;font-size:.88rem}.msg{margin:-4px 0 6px;font-size:.82rem}.bar{margin-bottom:8px;height:8px}.nav{margin-bottom:6px}main{padding-top:8px}.tiles{gap:6px;margin-bottom:6px}.tile.sq{padding:6px 2px}.dchip{border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:7px 2px;font:inherit;font-size:.74rem;font-weight:700;color:inherit;cursor:pointer}.dchip.on{background:var(--accent);color:#fff;border-color:transparent}.dpan{margin:0 0 6px}.dpan .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}.dgrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.dgrid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.dgrid.g4 .dbx{font-size:.78rem}.dbx{margin:0;padding:6px 4px;text-align:center;font-size:.85rem;font-weight:600;background:var(--soft)}.dbx small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}</style>
 </head>
 <body>
 <main id="app"></main>
@@ -280,12 +281,15 @@ function daily(){var n=Math.floor(pr(cur)/864e5),vi=n%VERSES.length,fi=n%FATHERS
   var vt=v.v.filter(function(x){return x[0]>=v.hl[0]&&x[0]<=v.hl[1]}).map(function(x){return x[1]}).join(" "),vr=v.ref.split(":")[0]+": "+(v.hl[0]===v.hl[1]?v.hl[0]:v.hl[0]+"-"+v.hl[1]);
   return'<div class="card q tap" data-vs="'+vi+'"><div class="muted">📖 آية اليوم</div><div>'+esc(vt)+'</div><div class="muted">— '+esc(vr)+'</div></div><div class="card q tap" data-fa="'+fi+'"><div class="muted">🕊️ من أقوال الآباء</div><div>'+esc(f.q)+'</div><div class="muted">— '+esc(f.who)+'</div></div>'}
 var DT="v";
-function dailyTabs(){var n=Math.floor(pr(cur)/864e5),vi=n%VERSES.length,fi=n%FATHERS.length,v=VERSES[vi],f=FATHERS[fi],G=goalsAct(cur),th=null,gi=0;
+function dailyTabs(){var n=Math.floor(pr(cur)/864e5),vi=n%VERSES.length,fi=n%FATHERS.length,G=goalsAct(cur),th=null,gi=0,A=[];
   for(var z=0;z<G.length&&!th;z++){th=GT.filter(function(x){return x[0]===G[z].theme})[0]||null;gi=z}
-  var bx=function(att,em,t,sub){return'<div class="card tap dbx" '+att+'><div>'+em+' '+t+'</div><small>'+esc(sub)+'</small></div>'},
-    vref=v.ref.split(":")[0]+" "+v.hl[0],h=goalsToday()+'<div class="dgrid">'+bx('data-vs="'+vi+'"',"📖","آية اليوم",vref)+bx('data-fa="'+fi+'"',"🕊️","قول اليوم",f.who.replace(/^(القديس|الأنبا|أنبا|البابا|مار)\s+/,""));
-  var nb=2;if(th){if(th[3].length){var tv=th[3][(n+gi)%th[3].length],V=VERSES[tv];h+=bx('data-vs="'+tv+'"',"🎯","آية هدفك",V.ref.split(":")[0]+" "+V.hl[0]);nb++}if(th[2].length){var tf=th[2][(n+gi)%th[2].length];h+=bx('data-fa="'+tf+'"',"🎯","قول هدفك",FATHERS[tf].who.replace(/^(القديس|الأنبا|أنبا|البابا|مار)\s+/,""));nb++}}
-  h=h.replace('class="dgrid g3"','class="dgrid"').replace('class="dgrid"','class="dgrid g'+nb+'"');  return h+'</div>'}
+  A.push(["📖","آية اليوم","v",vi]);A.push(["🕊️","قول اليوم","f",fi]);
+  if(th){if(th[3].length)A.push(["🎯","آية هدفك","v",th[3][(n+gi)%th[3].length]]);if(th[2].length)A.push(["🎯","قول هدفك","f",th[2][(n+gi)%th[2].length]])}
+  var sel=+S.set.dsel||0;if(sel>=A.length)sel=0;
+  var ch='<div class="dgrid g'+A.length+'">'+A.map(function(a,k){return'<button class="dchip'+(k===sel?" on":"")+'" data-dsel="'+k+'">'+a[0]+" "+a[1]+'</button>'}).join("")+'</div>',a=A[sel],p;
+  if(a[2]==="v"){var v=VERSES[a[3]],vt=v.v.filter(function(x){return x[0]>=v.hl[0]&&x[0]<=v.hl[1]}).map(function(x){return x[1]}).join(" ");p='<div class="card q tap dpan" data-vs="'+a[3]+'"><div class="clamp">'+esc(vt)+'</div><div class="muted">— '+esc(v.ref.split(":")[0]+": "+(v.hl[0]===v.hl[1]?v.hl[0]:v.hl[0]+"-"+v.hl[1]))+'</div></div>'}
+  else{var f=FATHERS[a[3]];p='<div class="card q tap dpan" data-fa="'+a[3]+'"><div class="clamp">'+esc(f.q)+'</div><div class="muted">— '+esc(f.who)+'</div></div>'}
+  return goalsToday()+ch+p}
 function evBan(x,pre){return'<div class="ban" style="--c:'+x[2]+'"><span>'+(pre||"")+x[1]+" "+esc(x[0])+'</span></div>'}
 
 /* ===== التنبيهات ===== */
@@ -740,6 +744,7 @@ function bfInfo(f){bfPar(f);var ids=bfIds(f),ex=f.elements.extra.value.split("\n
 function bfPre(f,v){var g=[bIdx("متى"),bIdx("مرقس"),bIdx("لوقا"),bIdx("يوحنا")];Array.prototype.forEach.call(f.querySelectorAll("input[name=bk]"),function(c){var i=+c.value,b=BOOKS[i],on=v==="all"||(v==="ot"&&b[2]===0)||(v==="deu"&&b[2]===1)||(v==="nt"&&b[2]===2)||(v==="gos"&&g.indexOf(i)>-1)||(v==="pen"&&i<5)||(v==="ps"&&b[0]==="المزامير");c.checked=!!on});bfInfo(f)}
 function dayObj(){return S.days[cur]||(S.days[cur]={})}
 document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var D=b.dataset,t=ds(new Date()),x;
+  if(D.dsel!==undefined){S.set.dsel=+D.dsel;save();render();return}
   if(D.je){jo[D.je]=!jo[D.je];render()}
   else if(D.jd){jd=jd===D.jd?"":D.jd;render()}
   else if(D.bs){bsec=D.bs;render();window.scrollTo(0,0)}
