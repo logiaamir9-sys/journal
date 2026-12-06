@@ -332,7 +332,7 @@ function checkRem(){var now=new Date(),t=ds(now),mins=now.getHours()*60+now.getM
     myEvents(t).forEach(function(e){if(!e.time)return;var p=e.time.split(":"),st=+p[0]*60+ +p[1],at=st-(+e.lead||0),key="ev"+e.id+t;
       if(mins>=at&&mins<=st+60&&!S.notified[key]){S.notified[key]=1;ch=true;notify("🔔 "+e.title,"الساعة "+e.time,key)}})}
   if(ch)save();
-  if(t!==checkRem.last){var was=checkRem.last;checkRem.last=t;if(was&&cur===was){cur=t;sel=t}if(was)render()}else{drawRem();if(tab==="today"&&cur===t&&PKS&&pkSlot()!==PKS&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}}
+  if(t!==checkRem.last){var was=checkRem.last;checkRem.last=t;if(was&&cur===was){cur=t;sel=t}if(was)render()}else{drawRem();if(tab==="today"&&cur===t&&PKS&&slotNow()!==PKS&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}}
 
 /* ===== الواجهات ===== */
 var XP="";
@@ -371,6 +371,8 @@ function mfin(kind){var t=ds(new Date()),L=(S.mfin||[]).filter(function(x){retur
   h+='<details class="card" data-bx="m'+kind+'"'+(BOXO["m"+kind]?" open":"")+'><summary><b>✍️ '+(kind==="book"?"كتب":"قراءات")+' خلصتيها قبل كده</b> <span class="muted">('+num(L.length)+')</span></summary><form id="mff" data-kind="'+kind+'" style="margin-top:8px"><input name="title" placeholder="الاسم" required><input type="date" name="d" required max="'+t+'" style="margin-top:6px"><button class="pri" type="submit" style="margin-top:6px">سجّلي</button></form>'
     +L.slice().sort(function(a,b){return a.d<b.d?1:-1}).map(function(x){return'<div class="evr"><span style="flex:1">✅ '+esc(x.title)+' <span class="muted">— '+fmt(x.d,{day:"numeric",month:"short",year:"numeric"})+'</span></span><button class="sm red" data-mfdel="'+x.id+'">حذف</button></div>'}).join("")+'</details>';return h}
 function earlyP2(){var n=new Date();return n.getHours()*60+n.getMinutes()<240}
+function yDone(id){var y=addD(ds(new Date()),-1);return !!(((S.days[y]||{})[id]||{}).done)}
+function slotNow(){var s=pkSlot();if(s==="p2"&&earlyP2()&&yDone("p2"))return"p1";return s}
 function pkSlot(){var n=new Date(),m=n.getHours()*60+n.getMinutes();return m>=960||m<240?"p2":"p1"}
 function confStrip(o){var lc=lastConf(),t=ds(new Date());return'<div class="card tile wide" style="--c:'+COL.conf+';padding:8px 12px"><div class="top"><button class="chk'+(o.done?" on":"")+'" data-t="conf">'+(o.done?"✓":"")+'</button><div class="nm" style="flex:1"><span class="em">🙏</span> اعترفتي النهارده؟'+(lc?' <span class="muted">· بقالك '+num(diff(lc,t))+' يوم من آخر اعتراف</span>':"")+'</div></div></div>'}
 var DN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],STW=0;
@@ -441,8 +443,8 @@ function viewToday(){
   var me=myEvents(cur);
   if(me.length){h+='<div class="card"><b>📌 مواعيدي</b>';me.forEach(function(e){h+='<div class="evr"><span class="sq2" style="background:'+esc(e.color||"#2f87b5")+'"></span>'+(e.time?'<b>'+esc(e.time)+'</b>':"")+" "+esc(e.title)+'</div>'});h+='</div>'}
   if(isT)h+=dailyTabs();
-  var T=function(id){var it=ITEMS.filter(function(x){return x[0]===id})[0];if((id==="p2"||id==="bible"||id==="book")&&isT&&earlyP2()){TDT=addD(cur,-1);var r=tile(it,(S.days[TDT]||{})[id]||{},d);TDT="";return r}return tile(it,d[id]||{},d)};
-  var rows=isT?[[pkSlot(),"bible","book","mass"],["tas","retreat","fast","serv"]]:[["p1","p2","bible","book"],["mass","tas","retreat","fast"],["serv"]];if(isT)PKS=pkSlot();
+  var T=function(id){var it=ITEMS.filter(function(x){return x[0]===id})[0];if((id==="p2"||id==="bible"||id==="book")&&isT&&earlyP2()&&!yDone(id)){TDT=addD(cur,-1);var r=tile(it,(S.days[TDT]||{})[id]||{},d);TDT="";return r}return tile(it,d[id]||{},d)};
+  var rows=isT?[[slotNow(),"bible","book","mass"],["tas","retreat","fast","serv"]]:[["p1","p2","bible","book"],["mass","tas","retreat","fast"],["serv"]];if(isT)PKS=slotNow();
   h+=rows.map(function(r){return'<div class="tiles t4">'+r.map(T).join("")+'</div>'}).join("")+confStrip(d.conf||{});
   if(XP)h+=detail(ITEMS.filter(function(x){return x[0]===XP})[0],d[XP]||{},d);
   h+=riteToday();
